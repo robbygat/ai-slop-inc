@@ -172,4 +172,159 @@
       revealObserver.observe(node);
     });
   }
+
+  // Prefill contact topic when clicking "Pitch your game"
+  const contactForm = document.querySelector("[data-contact-form]");
+  const topicSelect = document.getElementById("contact-topic");
+  const subjectInput = document.querySelector("[data-contact-subject]");
+
+  function syncSubject() {
+    if (!topicSelect || !subjectInput) return;
+    subjectInput.value = `[AI Slop Inc.] ${topicSelect.value}`;
+  }
+  topicSelect?.addEventListener("change", syncSubject);
+  syncSubject();
+
+  document.querySelectorAll("[data-prefill-topic]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const value = trigger.getAttribute("data-prefill-topic");
+      if (topicSelect && value) {
+        topicSelect.value = value;
+        syncSubject();
+      }
+      window.setTimeout(() => {
+        document.getElementById("contact-name")?.focus({ preventScroll: true });
+      }, 450);
+    });
+  });
+
+  // One-click copy for contact@slop.game
+  document.querySelectorAll("[data-copy-email]").forEach((button) => {
+    let resetTimer = 0;
+    const defaultLabel = button.textContent?.trim() || "Copy email";
+    button.addEventListener("click", async () => {
+      const email = button.getAttribute("data-copy-email") || "contact@slop.game";
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = email;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+        button.textContent = "Copied";
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => {
+          button.textContent = defaultLabel;
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  });
+
+  // Working contact form -> contact@slop.game via FormSubmit AJAX with prefilled mailto fallback
+  if (contactForm) {
+    const submitBtn = contactForm.querySelector("[data-contact-submit]");
+    const statusEl = contactForm.querySelector("[data-contact-status]");
+    const defaultBtnHtml = submitBtn ? submitBtn.innerHTML : "Send to contact@slop.game →";
+
+    function buildMailtoHref(payload) {
+      const subject = `[AI Slop Inc.] ${payload.topic}${payload.name ? ` — ${payload.name}` : ""}`;
+      const lines = [
+        `Name: ${payload.name}`,
+        `Email: ${payload.email}`,
+        `Topic: ${payload.topic}`,
+        payload.link ? `Link: ${payload.link}` : null,
+        "",
+        payload.message,
+      ].filter((line) => line !== null);
+      return `mailto:contact@slop.game?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    }
+
+    function showStatus(state, contentNode) {
+      if (!statusEl) return;
+      statusEl.dataset.state = state;
+      statusEl.replaceChildren(contentNode);
+      statusEl.hidden = false;
+    }
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+
+      const formData = new FormData(contactForm);
+      if (String(formData.get("_honey") || "").trim() !== "") return;
+
+      const payload = {
+        topic: String(formData.get("topic") || "Steam Publishing Partnership").trim(),
+        name: String(formData.get("name") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        link: String(formData.get("link") || "").trim(),
+        message: String(formData.get("message") || "").trim(),
+      };
+
+      const body = {
+        ...payload,
+        _replyto: payload.email,
+        _subject: `[AI Slop Inc.] ${payload.topic} — ${payload.name}`,
+        _template: "table",
+        _captcha: "false",
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
+      if (statusEl) statusEl.hidden = true;
+
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/contact@slop.game", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        const ok = res.ok && (data.success === true || data.success === "true");
+
+        if (ok) {
+          const msg = document.createTextNode(
+            `Sent to contact@slop.game. We’ll reply to ${payload.email}.`,
+          );
+          showStatus("success", msg);
+          contactForm.reset();
+          syncSubject();
+        } else {
+          throw new Error(data.message || "Submission could not be completed");
+        }
+      } catch {
+        const frag = document.createDocumentFragment();
+        frag.append(
+          "Could not send directly right now. ",
+          (() => {
+            const a = document.createElement("a");
+            a.href = buildMailtoHref(payload);
+            a.textContent = "Open your email app with this message prefilled";
+            return a;
+          })(),
+          " or email contact@slop.game directly.",
+        );
+        showStatus("error", frag);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = defaultBtnHtml;
+        }
+      }
+    });
+  }
 })();

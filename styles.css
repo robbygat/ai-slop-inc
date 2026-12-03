@@ -601,9 +601,10 @@ button {
   font-size: clamp(1rem, 1.15vw, 1.08rem);
   line-height: 1.68;
   color: var(--ink-secondary);
+  text-wrap: pretty;
 }
 
-.manifesto__body a {
+.manifesto__body p a {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: rgba(10, 13, 16, 0.28);
@@ -611,8 +612,24 @@ button {
   transition: text-decoration-color 180ms ease;
 }
 
-.manifesto__body a:hover {
+.manifesto__body p a:hover {
   text-decoration-color: var(--ink);
+}
+
+/* ── Steam Publishing Partnership ────────────────────────────────────────── */
+
+.publishing {
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+  padding-block: clamp(4.25rem, 8.5vw, 7rem) clamp(4.25rem, 8.5vw, 7rem);
+}
+
+.publishing__actions {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
 }
 
 /* ── Recognition ─────────────────────────────────────────────────────────── */
@@ -673,7 +690,7 @@ button {
   width: auto;
 }
 
-/* ── Closing Plate ───────────────────────────────────────────────────────── */
+/* ── Closing Plate & Contact Form ────────────────────────────────────────── */
 
 .closing {
   background: var(--paper);
@@ -690,22 +707,26 @@ button {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(96deg, rgba(0, 20, 52, 0.72) 0%, rgba(0, 20, 52, 0.3) 65%, rgba(0, 20, 52, 0.45) 100%);
+  background: linear-gradient(108deg, rgba(0, 18, 48, 0.78) 0%, rgba(0, 20, 52, 0.44) 55%, rgba(0, 18, 48, 0.62) 100%);
 }
 
-.cta-plate__inner {
+.cta-plate__grid {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-  padding: clamp(2.4rem, 5.5vw, 4.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  padding: clamp(2rem, 5vw, 3.75rem);
 }
 
-.cta-plate h2 {
-  font-size: clamp(2rem, 4.5vw, 3.6rem);
+.eyebrow--light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cta-plate__copy h2 {
+  margin-top: 0.85rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.036em;
@@ -713,9 +734,25 @@ button {
 }
 
 .cta-plate__sub {
-  margin-top: 0.45rem;
-  font-size: 1.02rem;
-  color: rgba(255, 255, 255, 0.84);
+  margin-top: 1rem;
+  max-width: 34ch;
+  font-size: clamp(1rem, 1.2vw, 1.08rem);
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.86);
+  text-wrap: pretty;
+}
+
+.cta-plate__sub strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.contact-direct {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
 }
 
 .button {
@@ -723,16 +760,25 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3.1rem;
-  padding: 0 1.45rem;
+  min-height: 3rem;
+  padding: 0 1.4rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  transition: transform 180ms ease, background-color 180ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
 }
 
 .button:hover {
   transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
 }
 
 .button--light {
@@ -742,6 +788,152 @@ button {
 
 .button--light:hover {
   background: rgba(255, 255, 255, 0.92);
+}
+
+.button--dark {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.button--dark:hover {
+  background: #1c222a;
+}
+
+.button--ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.button--ghost:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+.contact-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 12, 34, 0.34);
+}
+
+.sr-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.field label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.field__opt {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.72rem 0.88rem;
+  border: 1px solid rgba(10, 13, 16, 0.16);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3.25 5.25L7 9L10.75 5.25' stroke='%233f464e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 0.88rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(63, 129, 195, 0.2);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 6.75rem;
+}
+
+.contact-form__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+.contact-form__submit {
+  width: 100%;
+}
+
+.contact-form__status {
+  padding: 0.8rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-form__status[data-state="success"] {
+  background: #eef8f1;
+  border: 1px solid rgba(18, 118, 58, 0.22);
+  color: #12562d;
+}
+
+.contact-form__status[data-state="error"] {
+  background: #fff4f2;
+  border: 1px solid rgba(185, 45, 32, 0.22);
+  color: #8f2218;
+}
+
+.contact-form__status a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ── Footer ──────────────────────────────────────────────────────────────── */
@@ -798,7 +990,8 @@ button {
 /* ── Tablet & Mobile Phone Fit (iPhone 390x844 / 375x667) ────────────────── */
 
 @media (max-width: 1020px) {
-  .manifesto__story {
+  .manifesto__story,
+  .cta-plate__grid {
     grid-template-columns: 1fr;
   }
 
@@ -919,12 +1112,17 @@ button {
     font-size: 0.84rem;
   }
 
-  .cta-plate__inner {
-    padding: 2rem 1.4rem;
+  .cta-plate__grid {
+    padding: 1.6rem 1.25rem;
+    gap: 1.5rem;
   }
 
-  .button--light {
-    width: 100%;
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-direct .button {
+    flex: 1 1 auto;
   }
 }
 
