@@ -263,7 +263,7 @@
       if (String(formData.get("_honey") || "").trim() !== "") return;
 
       const payload = {
-        topic: String(formData.get("topic") || "Steam Publishing Partnership").trim(),
+        topic: String(formData.get("topic") || "Publishing & Build Partnership").trim(),
         name: String(formData.get("name") || "").trim(),
         email: String(formData.get("email") || "").trim(),
         link: String(formData.get("link") || "").trim(),
