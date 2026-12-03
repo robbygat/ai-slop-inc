@@ -563,6 +563,7 @@ button {
   line-height: 1.05;
   letter-spacing: -0.036em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .manifesto__story {
@@ -579,6 +580,7 @@ button {
   line-height: 1.48;
   letter-spacing: -0.016em;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .manifesto__lead strong {
@@ -601,137 +603,16 @@ button {
   color: var(--ink-secondary);
 }
 
-.pillars {
-  margin-top: clamp(2.75rem, 5.5vw, 4.5rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--hairline);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3.2vw, 3rem);
-}
-
-.pillar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.pillar__num {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.pillar h3 {
-  font-size: clamp(1.18rem, 1.55vw, 1.38rem);
-  font-weight: 500;
-  letter-spacing: -0.022em;
+.manifesto__body a {
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(10, 13, 16, 0.28);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 180ms ease;
 }
 
-.pillar p {
-  font-size: 0.97rem;
-  line-height: 1.62;
-  color: var(--ink-secondary);
-}
-
-/* ── Studio Slate (Zero Duplicate Videos) ────────────────────────────────── */
-
-.slate {
-  background: var(--surface);
-  border-top: 1px solid var(--hairline);
-  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
-}
-
-.section-bar {
-  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
-}
-
-.slate-list {
-  border-top: 1px solid var(--hairline);
-}
-
-.slate-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) auto;
-  align-items: center;
-  gap: 1rem 2rem;
-  padding-block: clamp(1.35rem, 2.5vw, 1.95rem);
-  border-bottom: 1px solid var(--hairline);
-}
-
-.slate-row__main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.slate-row h3 {
-  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.slate-row h3 a {
-  transition: opacity 160ms ease;
-}
-
-.slate-row h3 a:hover {
-  opacity: 0.62;
-}
-
-.slate-row__desc {
-  max-width: 44rem;
-  font-size: 0.96rem;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-}
-
-.slate-row__meta {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-.slate-row__platform {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
-.slate-row__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem 1.25rem;
-}
-
-.slate-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 2.35rem;
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--ink);
-  transition: opacity 160ms ease;
-}
-
-.slate-action:hover {
-  opacity: 0.6;
-}
-
-.slate-row--muted h3,
-.slate-row--muted .slate-row__desc {
-  color: var(--ink-muted);
+.manifesto__body a:hover {
+  text-decoration-color: var(--ink);
 }
 
 /* ── Recognition ─────────────────────────────────────────────────────────── */
@@ -921,11 +802,6 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .pillars {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
   .deck-card--wide {
     width: min(76%, 40rem);
   }
@@ -969,8 +845,9 @@ button {
 
   .hero h1 {
     font-size: clamp(1.75rem, 7.4vw, 2.3rem);
-    max-width: 15ch;
+    max-width: 16ch;
     margin-inline: auto;
+    text-wrap: balance;
   }
 
   /* Fits squarely in an iPhone viewport with lush stacked depth & zero horizontal cut-off */
@@ -1040,16 +917,6 @@ button {
 
   .hero__mail {
     font-size: 0.84rem;
-  }
-
-  .slate-row {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-  }
-
-  .slate-row__meta,
-  .slate-row__actions {
-    justify-content: flex-start;
   }
 
   .cta-plate__inner {
