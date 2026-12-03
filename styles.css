@@ -284,16 +284,22 @@ button {
   text-shadow: 0 2px 24px rgba(0, 16, 44, 0.42);
 }
 
-/* 4-Card 3D Orbital Carousel Stage */
+/* 5-Card 3D Orbital Carousel Stage + Floating Glass Platform Orbs */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  --px: 0px;
+  --py: 0px;
+}
+
 .hero-deck {
   position: relative;
+  z-index: 2;
   width: 100%;
   height: clamp(22.5rem, 56vh, 34rem);
   perspective: 1800px;
   transform-style: preserve-3d;
   touch-action: pan-y;
-  --px: 0px;
-  --py: 0px;
 }
 
 .deck-card {
@@ -357,7 +363,7 @@ button {
 
 /* Slot 0: Commanding Center Spotlight */
 .deck-card[data-slot="0"] {
-  z-index: 5;
+  z-index: 6;
   opacity: 1;
   filter: brightness(1) saturate(1.03);
   border-color: rgba(255, 255, 255, 0.5);
@@ -366,7 +372,7 @@ button {
     0 12px 32px rgba(0, 12, 36, 0.36),
     0 0 0 1px rgba(255, 255, 255, 0.14);
   transform:
-    translate3d(calc(-50% + var(--px) * 1), calc(-50% + var(--py) * 1), 90px)
+    translate3d(calc(-50% + var(--px) * 1), calc(-50% + var(--py) * 1), 95px)
     rotateY(0deg)
     rotateZ(-0.6deg)
     scale(1);
@@ -375,19 +381,19 @@ button {
 
 .deck-card--tall[data-slot="0"] {
   transform:
-    translate3d(calc(-50% + var(--px) * 1), calc(-50% + var(--py) * 1), 100px)
+    translate3d(calc(-50% + var(--px) * 1), calc(-50% + var(--py) * 1), 105px)
     rotateY(0deg)
     rotateZ(0deg)
     scale(1.06);
 }
 
-/* Slot 1: Right Wing Orbit */
+/* Slot 1: Near Right Wing */
 .deck-card[data-slot="1"] {
-  z-index: 3;
+  z-index: 4;
   opacity: 0.92;
   filter: brightness(0.84);
   transform:
-    translate3d(calc(-4% + var(--px) * -0.55), calc(-49% + var(--py) * 0.4), -60px)
+    translate3d(calc(-4% + var(--px) * -0.55), calc(-49% + var(--py) * 0.4), -55px)
     rotateY(-18deg)
     rotateZ(4.2deg)
     scale(0.8);
@@ -408,41 +414,62 @@ button {
   border-color: rgba(255, 255, 255, 0.64);
 }
 
-/* Slot 2: Rear Horizon Depth */
+/* Slot 2: Rear Right Horizon */
 .deck-card[data-slot="2"] {
-  z-index: 1;
-  opacity: 0.56;
-  filter: brightness(0.68) blur(0.4px);
+  z-index: 2;
+  opacity: 0.46;
+  filter: brightness(0.66) blur(0.5px);
   transform:
-    translate3d(calc(-50% + var(--px) * -0.9), calc(-60% + var(--py) * -0.6), -220px)
-    rotateY(0deg)
-    rotateZ(1.4deg)
-    scale(0.68);
+    translate3d(calc(-24% + var(--px) * -0.85), calc(-60% + var(--py) * -0.6), -220px)
+    rotateY(-12deg)
+    rotateZ(2.4deg)
+    scale(0.66);
   animation: orbit-back 9.2s ease-in-out infinite;
 }
 
 .deck-card--tall[data-slot="2"] {
   transform:
-    translate3d(calc(-50% + var(--px) * -0.8), calc(-58% + var(--py) * -0.5), -200px)
-    rotateY(0deg)
-    rotateZ(1.6deg)
-    scale(0.76);
+    translate3d(calc(10% + var(--px) * -0.75), calc(-58% + var(--py) * -0.5), -200px)
+    rotateY(-8deg)
+    rotateZ(2.2deg)
+    scale(0.74);
 }
 
-/* Slot 3: Left Wing Orbit */
+/* Slot 3: Rear Left Horizon */
 .deck-card[data-slot="3"] {
-  z-index: 3;
+  z-index: 2;
+  opacity: 0.46;
+  filter: brightness(0.66) blur(0.5px);
+  transform:
+    translate3d(calc(-76% + var(--px) * -0.85), calc(-60% + var(--py) * -0.6), -220px)
+    rotateY(12deg)
+    rotateZ(-2.4deg)
+    scale(0.66);
+  animation: orbit-back 9.6s ease-in-out infinite;
+}
+
+.deck-card--tall[data-slot="3"] {
+  transform:
+    translate3d(calc(-110% + var(--px) * -0.75), calc(-58% + var(--py) * -0.5), -200px)
+    rotateY(8deg)
+    rotateZ(-2.2deg)
+    scale(0.74);
+}
+
+/* Slot 4: Near Left Wing */
+.deck-card[data-slot="4"] {
+  z-index: 4;
   opacity: 0.92;
   filter: brightness(0.84);
   transform:
-    translate3d(calc(-96% + var(--px) * -0.55), calc(-51% + var(--py) * -0.4), -60px)
+    translate3d(calc(-96% + var(--px) * -0.55), calc(-51% + var(--py) * -0.4), -55px)
     rotateY(18deg)
     rotateZ(-4.2deg)
     scale(0.8);
   animation: orbit-left 8.1s ease-in-out infinite;
 }
 
-.deck-card--tall[data-slot="3"] {
+.deck-card--tall[data-slot="4"] {
   transform:
     translate3d(calc(-212% + var(--px) * -0.8), calc(-50% + var(--py) * -0.5), 25px)
     rotateY(14deg)
@@ -450,10 +477,141 @@ button {
     scale(0.88);
 }
 
-.deck-card[data-slot="3"]:hover {
+.deck-card[data-slot="4"]:hover {
   opacity: 0.98;
   filter: brightness(0.96);
   border-color: rgba(255, 255, 255, 0.64);
+}
+
+/* Floating Glass Storefront Medallions Orbiting in Front of the Hero Videos */
+.hero-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.9rem;
+  height: 3.9rem;
+  border-radius: 18px;
+  color: #ffffff;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    0 22px 48px rgba(0, 12, 36, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.56);
+  --ox: 0px;
+  --oy: 0px;
+  --or: 0deg;
+  --os: 1;
+  transform: translate3d(var(--ox), var(--oy), 0) rotate(var(--or)) scale(var(--os));
+  will-change: transform;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 260ms ease;
+}
+
+.hero-orb svg {
+  width: 1.72rem;
+  height: 1.72rem;
+  filter: drop-shadow(0 2px 8px rgba(0, 12, 36, 0.28));
+}
+
+.hero-orb::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(5, 16, 38, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.hero-orb:hover::after,
+.hero-orb:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hero-orb:hover {
+  --os: 1.12;
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 28px 60px rgba(0, 12, 36, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+}
+
+.hero-orb--steam {
+  top: 2%;
+  left: 3%;
+  --or: -6deg;
+}
+
+.hero-orb--apple {
+  top: 1%;
+  right: 3%;
+  --or: 6deg;
+}
+
+.hero-orb--play {
+  bottom: 7%;
+  left: 1.5%;
+  --or: 5deg;
+}
+
+.hero-orb--epic {
+  bottom: -3%;
+  left: 50%;
+  margin-left: -1.95rem;
+  --or: -2deg;
+}
+
+.hero-orb--xbox {
+  bottom: 7%;
+  right: 1.5%;
+  --or: -5deg;
+}
+
+.hero-orb--steam:hover {
+  background: linear-gradient(145deg, rgba(23, 26, 33, 0.88), rgba(23, 26, 33, 0.72));
+}
+
+.hero-orb--apple:hover {
+  background: linear-gradient(145deg, rgba(13, 150, 246, 0.88), rgba(13, 150, 246, 0.68));
+}
+
+.hero-orb--play:hover {
+  background: linear-gradient(145deg, rgba(1, 135, 95, 0.88), rgba(1, 135, 95, 0.68));
+}
+
+.hero-orb--epic:hover {
+  background: linear-gradient(145deg, rgba(10, 13, 16, 0.9), rgba(26, 30, 36, 0.75));
+}
+
+.hero-orb--xbox:hover {
+  background: linear-gradient(145deg, rgba(16, 124, 16, 0.9), rgba(16, 124, 16, 0.7));
 }
 
 @keyframes orbit-front {
@@ -545,20 +703,19 @@ button {
   opacity: 0.72;
 }
 
-/* ── Company Manifesto / Why AI Slop Inc. ────────────────────────────────── */
+/* ── Studio & Storefront Showcase ────────────────────────────────────────── */
 
-.manifesto {
+.studio {
   background: var(--paper);
-  padding-block: clamp(4.25rem, 8.5vw, 7.5rem) clamp(3.5rem, 7vw, 5.75rem);
+  padding-block: clamp(4.25rem, 8vw, 7rem) clamp(3.5rem, 6.5vw, 5.5rem);
 }
 
-.manifesto__head {
-  max-width: 56rem;
+.studio__head {
+  max-width: 48rem;
 }
 
-.manifesto__head h2 {
-  margin-top: 1rem;
-  font-size: clamp(2.15rem, 4.6vw, 4.1rem);
+.studio__head h2 {
+  font-size: clamp(2.25rem, 4.7vw, 4.15rem);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.036em;
@@ -566,45 +723,22 @@ button {
   text-wrap: balance;
 }
 
-.manifesto__story {
-  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+.studio__grid {
+  margin-top: clamp(2rem, 4vw, 3.25rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.75rem, 4.5vw, 4.25rem);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4.5vw, 4.25rem);
 }
 
-.manifesto__lead p {
-  font-size: clamp(1.18rem, 1.65vw, 1.44rem);
-  font-weight: 400;
-  line-height: 1.48;
-  letter-spacing: -0.016em;
-  color: var(--ink);
-  text-wrap: pretty;
-}
-
-.manifesto__lead strong {
-  font-weight: 600;
-}
-
-.manifesto__lead em {
-  font-style: italic;
-}
-
-.manifesto__body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-
-.manifesto__body p {
-  font-size: clamp(1rem, 1.15vw, 1.08rem);
-  line-height: 1.68;
+.studio__copy {
+  font-size: clamp(1.06rem, 1.32vw, 1.2rem);
+  line-height: 1.62;
+  letter-spacing: -0.012em;
   color: var(--ink-secondary);
   text-wrap: pretty;
 }
 
-.manifesto__body p a {
+.studio__copy a {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: rgba(10, 13, 16, 0.28);
@@ -612,140 +746,74 @@ button {
   transition: text-decoration-color 180ms ease;
 }
 
-.manifesto__body p a:hover {
+.studio__copy a:hover {
   text-decoration-color: var(--ink);
 }
 
-/* ── Steam Publishing Partnership ────────────────────────────────────────── */
-
-.publishing {
-  background: var(--surface);
+.store-strip {
+  margin-top: clamp(3rem, 6vw, 4.75rem);
+  padding-block: clamp(1.75rem, 3.2vw, 2.5rem);
   border-top: 1px solid var(--hairline);
-  padding-block: clamp(4.25rem, 8.5vw, 7rem) clamp(4.25rem, 8.5vw, 7rem);
-}
-
-.publishing__actions {
-  margin-top: 0.65rem;
+  border-bottom: 1px solid var(--hairline);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.85rem;
-}
-
-.platforms {
-  margin-top: clamp(2.75rem, 5.5vw, 4.25rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--hairline);
-}
-
-.platforms__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 1.5rem 2.25rem;
 }
 
-.platforms__note {
-  font-size: 0.96rem;
-  color: var(--ink-secondary);
-}
-
-.platform-grid {
-  margin-top: 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.95rem;
-}
-
-.platform-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.35rem;
-  padding: 1.35rem 1.3rem 1.25rem;
-  border: 1px solid rgba(10, 13, 16, 0.1);
-  border-radius: 16px;
-  background: #ffffff;
-  color: var(--ink);
-  box-shadow: 0 2px 10px rgba(10, 13, 16, 0.03);
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-}
-
-.platform-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(10, 13, 16, 0.24);
-  box-shadow: 0 14px 32px rgba(0, 24, 62, 0.08);
-}
-
-.platform-card__icon {
+.store-item {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2.85rem;
-  height: 2.85rem;
-  border-radius: 12px;
-  background: var(--surface);
+  gap: 0.78rem;
   color: var(--ink);
-  transition: background-color 200ms ease, color 200ms ease;
+  opacity: 0.88;
+  transition: opacity 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-.platform-card__icon svg {
-  width: 1.5rem;
-  height: 1.5rem;
+.store-item svg {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
 }
 
-.platform-card--steam:hover .platform-card__icon {
-  background: #171a21;
-  color: #ffffff;
-}
-
-.platform-card--apple:hover .platform-card__icon {
-  background: #0d96f6;
-  color: #ffffff;
-}
-
-.platform-card--play:hover .platform-card__icon {
-  background: #01875f;
-  color: #ffffff;
-}
-
-.platform-card--epic:hover .platform-card__icon {
-  background: #0a0d10;
-  color: #ffffff;
-}
-
-.platform-card--xbox:hover .platform-card__icon {
-  background: #107c10;
-  color: #ffffff;
-}
-
-.platform-card__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-}
-
-.platform-card__name {
-  font-size: 1rem;
+.store-item span {
+  font-size: clamp(1.06rem, 1.45vw, 1.24rem);
   font-weight: 500;
-  letter-spacing: -0.018em;
-  color: var(--ink);
+  letter-spacing: -0.022em;
+  white-space: nowrap;
 }
 
-.platform-card__type {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
+.store-item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.store-item--steam:hover {
+  color: #171a21;
+}
+
+.store-item--apple:hover {
+  color: #0d96f6;
+}
+
+.store-item--play:hover {
+  color: #01875f;
+}
+
+.store-item--epic:hover {
+  color: #0a0d10;
+}
+
+.store-item--xbox:hover {
+  color: #107c10;
 }
 
 /* ── Recognition ─────────────────────────────────────────────────────────── */
 
 .recognition {
   background: var(--paper);
-  border-top: 1px solid var(--hairline);
-  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  padding-block: clamp(1rem, 3vw, 2.5rem) clamp(3rem, 5.5vw, 4.5rem);
 }
 
 .recognition__inner {
@@ -833,7 +901,6 @@ button {
 }
 
 .cta-plate__copy h2 {
-  margin-top: 0.85rem;
   font-size: clamp(2.1rem, 4.2vw, 3.5rem);
   font-weight: 400;
   line-height: 1.04;
@@ -1018,30 +1085,45 @@ button {
   width: 100%;
 }
 
+.contact-form__status[hidden] {
+  display: none;
+}
+
 .contact-form__status {
-  padding: 0.8rem 0.95rem;
-  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.48;
+  background: #f2f7fc;
+  border: 1px solid rgba(48, 88, 136, 0.22);
+  color: var(--ink);
 }
 
-.contact-form__status[data-state="success"] {
-  background: #eef8f1;
-  border: 1px solid rgba(18, 118, 58, 0.22);
-  color: #12562d;
+.contact-form__status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.95rem;
 }
 
-.contact-form__status[data-state="error"] {
-  background: #fff4f2;
-  border: 1px solid rgba(185, 45, 32, 0.22);
-  color: #8f2218;
-}
-
-.contact-form__status a {
-  color: inherit;
-  font-weight: 600;
+.contact-form__status a,
+.contact-form__status button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue-700);
+  font-weight: 500;
+  cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.contact-form__status a:hover,
+.contact-form__status button:hover {
+  color: var(--blue-950);
 }
 
 /* ── Footer ──────────────────────────────────────────────────────────────── */
@@ -1098,13 +1180,14 @@ button {
 /* ── Tablet & Mobile Phone Fit (iPhone 390x844 / 375x667) ────────────────── */
 
 @media (max-width: 1020px) {
-  .manifesto__story,
+  .studio__grid,
   .cta-plate__grid {
     grid-template-columns: 1fr;
   }
 
-  .platform-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .store-strip {
+    justify-content: flex-start;
+    gap: 1.25rem 2rem;
   }
 
   .deck-card--wide {
@@ -1113,6 +1196,21 @@ button {
 
   .deck-card--tall {
     width: min(31%, 14.5rem);
+  }
+
+  .hero-orb {
+    width: 3.15rem;
+    height: 3.15rem;
+    border-radius: 14px;
+  }
+
+  .hero-orb svg {
+    width: 1.38rem;
+    height: 1.38rem;
+  }
+
+  .hero-orb--epic {
+    margin-left: -1.575rem;
   }
 }
 
@@ -1145,7 +1243,7 @@ button {
   }
 
   .hero__stack {
-    gap: 1.4rem;
+    gap: 1.25rem;
   }
 
   .hero h1 {
@@ -1155,12 +1253,13 @@ button {
     text-wrap: balance;
   }
 
-  /* Fits squarely in an iPhone viewport with lush stacked depth & zero horizontal cut-off */
+  /* Fits squarely in an iPhone viewport with stacked depth + floating platform orbs */
   .hero-deck {
-    height: clamp(18rem, 44svh, 23.5rem);
+    height: clamp(22.5rem, 52svh, 27rem);
   }
 
   .deck-card {
+    top: 44%;
     border-radius: 16px;
   }
 
@@ -1193,23 +1292,63 @@ button {
   }
 
   .deck-card[data-slot="2"] {
-    opacity: 0.42;
-    transform: translate3d(-50%, -62%, -180px) rotateZ(1.5deg) scale(0.68);
+    opacity: 0.36;
+    transform: translate3d(-34%, -60%, -180px) rotateZ(2deg) scale(0.66);
   }
 
   .deck-card--tall[data-slot="2"] {
-    opacity: 0.42;
-    transform: translate3d(-50%, -58%, -180px) rotateZ(1.5deg) scale(0.7);
+    opacity: 0.36;
+    transform: translate3d(-24%, -58%, -180px) rotateZ(2deg) scale(0.68);
   }
 
   .deck-card[data-slot="3"] {
+    opacity: 0.36;
+    transform: translate3d(-66%, -60%, -180px) rotateZ(-2deg) scale(0.66);
+  }
+
+  .deck-card--tall[data-slot="3"] {
+    opacity: 0.36;
+    transform: translate3d(-76%, -58%, -180px) rotateZ(-2deg) scale(0.68);
+  }
+
+  .deck-card[data-slot="4"] {
     opacity: 0.78;
     transform: translate3d(-84%, -51%, -60px) rotateY(12deg) rotateZ(-4.5deg) scale(0.8);
   }
 
-  .deck-card--tall[data-slot="3"] {
+  .deck-card--tall[data-slot="4"] {
     opacity: 0.82;
     transform: translate3d(-120%, -50%, -20px) rotateY(10deg) rotateZ(-5deg) scale(0.82);
+  }
+
+  .hero-orbs {
+    top: auto;
+    bottom: 0.35rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    pointer-events: auto;
+  }
+
+  .hero-orb {
+    position: relative;
+    inset: auto !important;
+    margin: 0 !important;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 14px;
+  }
+
+  .hero-orb svg {
+    width: 1.32rem;
+    height: 1.32rem;
+  }
+
+  .hero-orb::after {
+    display: none;
   }
 
   .hero__foot {
@@ -1224,22 +1363,19 @@ button {
     font-size: 0.84rem;
   }
 
-  .platform-grid {
+  .store-strip {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 1.25rem 1rem;
   }
 
-  .platform-card {
-    padding: 1.05rem 1rem;
-    gap: 0.95rem;
+  .store-item svg {
+    width: 1.65rem;
+    height: 1.65rem;
   }
 
-  .platform-card:last-child {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.95rem;
+  .store-item span {
+    font-size: 1rem;
   }
 
   .cta-plate__grid {
@@ -1262,6 +1398,7 @@ button {
   }
 
   .deck-card,
+  .hero-orb,
   .reveal-pending,
   .reveal-done {
     animation: none !important;
@@ -1279,10 +1416,14 @@ button {
   }
 
   .deck-card[data-slot="2"] {
-    transform: translate3d(-50%, -58%, 0) scale(0.72) !important;
+    transform: translate3d(-28%, -58%, 0) scale(0.7) !important;
   }
 
   .deck-card[data-slot="3"] {
+    transform: translate3d(-72%, -58%, 0) scale(0.7) !important;
+  }
+
+  .deck-card[data-slot="4"] {
     transform: translate3d(-92%, -50%, 0) scale(0.82) !important;
   }
 }
