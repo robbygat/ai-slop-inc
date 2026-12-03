@@ -296,16 +296,14 @@
       if (!contactForm.reportValidity()) return;
 
       const formData = new FormData(contactForm);
-      const name = String(formData.get("name") || "").trim();
       const email = String(formData.get("email") || "").trim();
       const link = String(formData.get("link") || "").trim();
       const message = String(formData.get("message") || "").trim();
 
       const to = "contact@slop.game";
-      const subject = `AI Slop Inc. Inquiry — ${name}`;
+      const subject = `AI Slop Inc. — ${email}`;
       const bodyLines = [
-        `Name: ${name}`,
-        `Email: ${email}`,
+        `From: ${email}`,
         link ? `Link: ${link}` : null,
         "",
         message,
@@ -320,7 +318,7 @@
 
       if (statusEl) {
         const heading = document.createElement("span");
-        heading.textContent = `Draft ready for ${to}. If your mail app didn’t open, send it with one click:`;
+        heading.textContent = "Send via";
 
         const actions = document.createElement("div");
         actions.className = "contact-form__status-actions";
@@ -329,17 +327,17 @@
         gmailLink.href = gmailHref;
         gmailLink.target = "_blank";
         gmailLink.rel = "noreferrer";
-        gmailLink.textContent = "Open in Gmail ↗";
+        gmailLink.textContent = "Gmail ↗";
 
         const outlookLink = document.createElement("a");
         outlookLink.href = outlookHref;
         outlookLink.target = "_blank";
         outlookLink.rel = "noreferrer";
-        outlookLink.textContent = "Open in Outlook ↗";
+        outlookLink.textContent = "Outlook ↗";
 
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
-        copyBtn.textContent = "Copy message";
+        copyBtn.textContent = "Copy";
         copyBtn.addEventListener("click", async () => {
           try {
             await copyText(`To: ${to}\nSubject: ${subject}\n\n${bodyText}`);

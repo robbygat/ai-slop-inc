@@ -51,9 +51,9 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=20261204-6" />
-    <script src="./shader.js?v=20261204-6" defer></script>
-    <script src="./script.js?v=20261204-6" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261204-7" />
+    <script src="./shader.js?v=20261204-7" defer></script>
+    <script src="./script.js?v=20261204-7" defer></script>
     <title>AI Slop Inc.</title>
   </head>
   <body>
@@ -470,26 +470,20 @@
             ></canvas>
             <div class="cta-plate__grid">
               <div class="cta-plate__copy">
-                <h2 id="closing-title">Contact us.</h2>
-                <p class="cta-plate__sub">
-                  Pitch a game idea, partner with us to publish, or reach out
-                  for press and investing. Messages go to
-                  <strong>contact@slop.game</strong>.
-                </p>
-
+                <h2 id="closing-title">Contact</h2>
                 <div class="contact-direct">
                   <a
-                    class="button button--light"
+                    class="contact-email"
                     href="mailto:contact@slop.game"
                   >
                     contact@slop.game <span aria-hidden="true">↗</span>
                   </a>
                   <button
                     type="button"
-                    class="button button--ghost"
+                    class="contact-copy"
                     data-copy-email="contact@slop.game"
                   >
-                    Copy email
+                    Copy
                   </button>
                 </div>
               </div>
@@ -503,61 +497,46 @@
               >
                 <div class="field-row">
                   <div class="field">
-                    <label for="contact-name">Name</label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      required
-                      autocomplete="name"
-                      placeholder="Your name or studio"
-                    />
-                  </div>
-                  <div class="field">
-                    <label for="contact-email">Email</label>
                     <input
                       id="contact-email"
                       name="email"
                       type="email"
                       required
                       autocomplete="email"
-                      placeholder="you@domain.com"
+                      aria-label="Your email"
+                      placeholder="Your email"
+                    />
+                  </div>
+                  <div class="field">
+                    <input
+                      id="contact-link"
+                      name="link"
+                      type="text"
+                      inputmode="url"
+                      aria-label="Game or pitch link (optional)"
+                      placeholder="Link (optional)"
                     />
                   </div>
                 </div>
 
                 <div class="field">
-                  <label for="contact-link">
-                    Link to game, pitch, or trailer
-                    <span class="field__opt">(optional)</span>
-                  </label>
-                  <input
-                    id="contact-link"
-                    name="link"
-                    type="text"
-                    inputmode="url"
-                    placeholder="Steam, itch.io, YouTube, Drive, or X"
-                  />
-                </div>
-
-                <div class="field">
-                  <label for="contact-message">Message</label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows="4"
+                    rows="2"
                     required
-                    placeholder="Tell us about your idea or game and what platforms you want to release on."
+                    aria-label="Message"
+                    placeholder="What are you building?"
                   ></textarea>
                 </div>
 
                 <div class="contact-form__foot">
                   <button
                     type="submit"
-                    class="button button--dark contact-form__submit"
+                    class="button button--light"
                     data-contact-submit
                   >
-                    Send to contact@slop.game <span aria-hidden="true">→</span>
+                    Send <span aria-hidden="true">→</span>
                   </button>
                   <div
                     class="contact-form__status"
