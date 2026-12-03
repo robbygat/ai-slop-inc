@@ -435,8 +435,29 @@ button {
     scale(0.74);
 }
 
-/* Slot 3: Rear Left Horizon */
+/* Slot 3: Deep Rear Center */
 .deck-card[data-slot="3"] {
+  z-index: 1;
+  opacity: 0.24;
+  filter: brightness(0.55) blur(1px);
+  transform:
+    translate3d(calc(-50% + var(--px) * -0.95), calc(-64% + var(--py) * -0.7), -300px)
+    rotateY(0deg)
+    rotateZ(0.8deg)
+    scale(0.56);
+  animation: orbit-back 9.8s ease-in-out infinite;
+}
+
+.deck-card--tall[data-slot="3"] {
+  transform:
+    translate3d(calc(-50% + var(--px) * -0.85), calc(-62% + var(--py) * -0.6), -280px)
+    rotateY(0deg)
+    rotateZ(0.8deg)
+    scale(0.64);
+}
+
+/* Slot 4: Rear Left Horizon */
+.deck-card[data-slot="4"] {
   z-index: 2;
   opacity: 0.46;
   filter: brightness(0.66) blur(0.5px);
@@ -448,7 +469,7 @@ button {
   animation: orbit-back 9.6s ease-in-out infinite;
 }
 
-.deck-card--tall[data-slot="3"] {
+.deck-card--tall[data-slot="4"] {
   transform:
     translate3d(calc(-110% + var(--px) * -0.75), calc(-58% + var(--py) * -0.5), -200px)
     rotateY(8deg)
@@ -456,8 +477,8 @@ button {
     scale(0.74);
 }
 
-/* Slot 4: Near Left Wing */
-.deck-card[data-slot="4"] {
+/* Slot 5: Near Left Wing */
+.deck-card[data-slot="5"] {
   z-index: 4;
   opacity: 0.92;
   filter: brightness(0.84);
@@ -469,7 +490,7 @@ button {
   animation: orbit-left 8.1s ease-in-out infinite;
 }
 
-.deck-card--tall[data-slot="4"] {
+.deck-card--tall[data-slot="5"] {
   transform:
     translate3d(calc(-212% + var(--px) * -0.8), calc(-50% + var(--py) * -0.5), 25px)
     rotateY(14deg)
@@ -477,7 +498,7 @@ button {
     scale(0.88);
 }
 
-.deck-card[data-slot="4"]:hover {
+.deck-card[data-slot="5"]:hover {
   opacity: 0.98;
   filter: brightness(0.96);
   border-color: rgba(255, 255, 255, 0.64);
@@ -1302,21 +1323,31 @@ button {
   }
 
   .deck-card[data-slot="3"] {
+    opacity: 0.18;
+    transform: translate3d(-50%, -65%, -260px) rotateZ(0.8deg) scale(0.56);
+  }
+
+  .deck-card--tall[data-slot="3"] {
+    opacity: 0.18;
+    transform: translate3d(-50%, -62%, -260px) rotateZ(0.8deg) scale(0.58);
+  }
+
+  .deck-card[data-slot="4"] {
     opacity: 0.36;
     transform: translate3d(-66%, -60%, -180px) rotateZ(-2deg) scale(0.66);
   }
 
-  .deck-card--tall[data-slot="3"] {
+  .deck-card--tall[data-slot="4"] {
     opacity: 0.36;
     transform: translate3d(-76%, -58%, -180px) rotateZ(-2deg) scale(0.68);
   }
 
-  .deck-card[data-slot="4"] {
+  .deck-card[data-slot="5"] {
     opacity: 0.78;
     transform: translate3d(-84%, -51%, -60px) rotateY(12deg) rotateZ(-4.5deg) scale(0.8);
   }
 
-  .deck-card--tall[data-slot="4"] {
+  .deck-card--tall[data-slot="5"] {
     opacity: 0.82;
     transform: translate3d(-120%, -50%, -20px) rotateY(10deg) rotateZ(-5deg) scale(0.82);
   }
@@ -1420,10 +1451,14 @@ button {
   }
 
   .deck-card[data-slot="3"] {
-    transform: translate3d(-72%, -58%, 0) scale(0.7) !important;
+    transform: translate3d(-50%, -62%, 0) scale(0.6) !important;
   }
 
   .deck-card[data-slot="4"] {
+    transform: translate3d(-72%, -58%, 0) scale(0.7) !important;
+  }
+
+  .deck-card[data-slot="5"] {
     transform: translate3d(-92%, -50%, 0) scale(0.82) !important;
   }
 }
