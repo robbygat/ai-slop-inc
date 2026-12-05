@@ -727,6 +727,792 @@ button {
   opacity: 0.72;
 }
 
+/* ── Slop.game Flagship Mobile App Showcase ───────────────────────────────── */
+
+.slop-showcase {
+  position: relative;
+}
+
+.slop-stage {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.slop-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(56% 52% at 50% 62%, rgba(63, 129, 195, 0.18) 0%, rgba(2, 12, 30, 0) 72%),
+    linear-gradient(
+      180deg,
+      rgba(2, 11, 28, 0.84) 0%,
+      rgba(3, 17, 42, 0.66) 44%,
+      rgba(2, 10, 26, 0.88) 100%
+    );
+}
+
+.slop-stage__inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3.35rem, 6vw, 5.25rem) clamp(3.75rem, 6.8vw, 5.75rem);
+}
+
+.slop-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+  margin-bottom: clamp(1.65rem, 3.2vw, 2.55rem);
+}
+
+.slop-stage__intro {
+  max-width: 44rem;
+}
+
+.slop-badge-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
+}
+
+.slop-app-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow:
+    0 14px 32px rgba(0, 6, 18, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.slop-badge-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.slop-badge-name {
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.slop-badge-platforms {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(191, 224, 250, 0.78);
+}
+
+.slop-stage__intro h2 {
+  font-size: clamp(2.35rem, 5.1vw, 4.45rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-wrap: balance;
+  text-shadow: 0 2px 26px rgba(0, 10, 30, 0.42);
+}
+
+.slop-stage__lede {
+  margin-top: 1.1rem;
+  max-width: 39rem;
+  font-size: clamp(1.03rem, 1.3vw, 1.16rem);
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+  color: rgba(232, 243, 255, 0.8);
+  text-wrap: pretty;
+}
+
+.slop-store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.68rem;
+}
+
+.store-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.52rem;
+  min-height: 2.85rem;
+  padding: 0 1.22rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.store-pill svg {
+  width: 1.06rem;
+  height: 1.06rem;
+  flex-shrink: 0;
+}
+
+.store-pill:hover {
+  transform: translateY(-1px);
+}
+
+.store-pill--light {
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 0 10px 26px rgba(0, 8, 24, 0.34);
+}
+
+.store-pill--light:hover {
+  background: #f1f6fc;
+}
+
+.store-pill--glass {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.store-pill--glass:hover {
+  background: rgba(255, 255, 255, 0.19);
+  border-color: rgba(255, 255, 255, 0.44);
+}
+
+.store-pill--ghost {
+  background: rgba(0, 12, 32, 0.24);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.store-pill--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  color: #ffffff;
+}
+
+.store-pill--dark {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(10, 13, 16, 0.16);
+}
+
+.store-pill--dark:hover {
+  background: #1b2430;
+}
+
+.store-pill--outline {
+  background: #ffffff;
+  border-color: rgba(10, 13, 16, 0.18);
+  color: var(--ink);
+}
+
+.store-pill--outline:hover {
+  border-color: var(--ink);
+  background: #f8fafc;
+}
+
+/* 16:9 Cinema Showcase Film Stage */
+
+.slop-film {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(18px, 2.2vw, 28px);
+  overflow: hidden;
+  background: #040a16;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 46px 116px rgba(0, 6, 18, 0.72),
+    0 14px 36px rgba(0, 8, 24, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.slop-film__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.slop-film__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.slop-film__progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #b9f459 0%, #e4ffad 45%, #ffffff 100%);
+  will-change: transform;
+}
+
+.slop-film__controls {
+  position: absolute;
+  right: clamp(0.8rem, 1.8vw, 1.35rem);
+  bottom: clamp(0.95rem, 2vw, 1.45rem);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.film-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.44rem;
+  min-width: 2.45rem;
+  min-height: 2.45rem;
+  padding: 0 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(4, 12, 28, 0.68);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.film-btn--label {
+  padding: 0 0.95rem;
+}
+
+.film-btn svg {
+  width: 0.98rem;
+  height: 0.98rem;
+  flex-shrink: 0;
+}
+
+.film-btn:hover {
+  background: rgba(10, 24, 52, 0.86);
+  border-color: rgba(255, 255, 255, 0.52);
+  transform: translateY(-1px);
+}
+
+.slop-film .icon-play,
+.slop-film .icon-sound {
+  display: none;
+}
+
+.slop-film.is-paused .icon-pause {
+  display: none;
+}
+
+.slop-film.is-paused .icon-play {
+  display: block;
+}
+
+.slop-film.is-unmuted .icon-muted {
+  display: none;
+}
+
+.slop-film.is-unmuted .icon-sound {
+  display: block;
+}
+
+.slop-film.is-unmuted [data-film-sound] {
+  border-color: rgba(185, 244, 89, 0.72);
+  background: rgba(6, 20, 42, 0.84);
+}
+
+/* Interactive 3D Titanium iPhone 17 Pro App Explorer */
+
+.slop-explorer {
+  position: relative;
+  overflow-x: clip;
+  background: linear-gradient(180deg, #ecf2fa 0%, #f7f9fc 30%, #ffffff 100%);
+  border-bottom: 1px solid var(--hairline);
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+}
+
+.slop-explorer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5.2vw, 4.75rem);
+}
+
+.phone-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(37rem, 52vw, 44.5rem);
+  perspective: 1800px;
+  --tx: 0deg;
+  --ty: 0deg;
+  --px: 0px;
+  --py: 0px;
+  --shift: 0;
+}
+
+.phone-stage__glow {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(100%, 35rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(63, 129, 195, 0.24) 0%,
+    rgba(185, 244, 89, 0.1) 36%,
+    rgba(63, 129, 195, 0.05) 56%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Photoreal Brushed Natural Titanium Chassis */
+
+.iphone-shell {
+  position: relative;
+  border-radius: 49px;
+  padding: 9px;
+  background: linear-gradient(
+    138deg,
+    #e2e5e9 0%,
+    #8d939c 17%,
+    #eef0f3 35%,
+    #747a84 57%,
+    #d0d4da 79%,
+    #666c76 100%
+  );
+  box-shadow:
+    0 46px 96px rgba(6, 20, 44, 0.3),
+    0 18px 38px rgba(6, 20, 44, 0.16),
+    0 4px 10px rgba(6, 20, 44, 0.1),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1.5px 1.5px rgba(20, 24, 30, 0.45),
+    inset 1.5px 0 1.5px rgba(255, 255, 255, 0.46),
+    inset -1.5px 0 1.5px rgba(20, 24, 30, 0.35);
+}
+
+.iphone-shell--hero {
+  width: clamp(270px, 23.2vw, 310px);
+}
+
+.iphone-shell--peek {
+  width: clamp(208px, 17.5vw, 242px);
+  padding: 7px;
+  border-radius: 39px;
+  box-shadow:
+    0 32px 68px rgba(6, 20, 44, 0.22),
+    0 10px 24px rgba(6, 20, 44, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1px rgba(20, 24, 30, 0.38);
+}
+
+.iphone-btn {
+  position: absolute;
+  width: 3.5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #e5e8ec 0%, #8b919a 52%, #686e78 100%);
+  pointer-events: none;
+}
+
+.iphone-btn--action {
+  left: -3px;
+  top: 16.5%;
+  height: 24px;
+  border-radius: 2px 0 0 2px;
+  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.22);
+}
+
+.iphone-btn--vol-up {
+  left: -3px;
+  top: 24%;
+  height: 44px;
+  border-radius: 2px 0 0 2px;
+  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.22);
+}
+
+.iphone-btn--vol-down {
+  left: -3px;
+  top: 33.5%;
+  height: 44px;
+  border-radius: 2px 0 0 2px;
+  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.22);
+}
+
+.iphone-btn--power {
+  right: -3px;
+  top: 27.5%;
+  height: 68px;
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 2px rgba(0, 0, 0, 0.22);
+}
+
+.iphone-screen {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 520 / 1130;
+  border-radius: 40px;
+  overflow: hidden;
+  clip-path: inset(0 round 40px);
+  background: #05080d;
+  transform: translateZ(0);
+}
+
+.iphone-shell--peek .iphone-screen {
+  border-radius: 32px;
+  clip-path: inset(0 round 32px);
+}
+
+/* Precision obsidian OLED glass bezel sitting cleanly inside the titanium rim */
+.iphone-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: inherit;
+  border: 3.5px solid #07090d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.iphone-shell--peek .iphone-screen::before {
+  border-width: 2.5px;
+}
+
+.iphone-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 22%,
+    rgba(255, 255, 255, 0) 46%
+  );
+}
+
+.iphone-screen img,
+.iphone-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.iphone-screen--interactive {
+  cursor: grab;
+  touch-action: pan-x;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.iphone-screen--interactive:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 6px;
+}
+
+.iphone-screen--interactive.is-dragging {
+  cursor: grabbing;
+}
+
+.iphone-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iphone-screen--interactive.is-dragging .iphone-track {
+  transition: none;
+}
+
+.iphone-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #05080d;
+}
+
+/* Flanking Angled Titanium Peek Phones */
+
+.phone-peek {
+  position: absolute;
+  top: 47%;
+  left: 50%;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
+  will-change: transform;
+}
+
+.phone-peek--left {
+  transform:
+    translate3d(
+      calc(-118% + var(--px) * -0.55 + var(--shift) * -5px),
+      calc(-49% + var(--py) * 0.45 + var(--shift) * 4px),
+      -120px
+    )
+    rotateY(22deg)
+    rotateZ(-6.5deg)
+    scale(0.84);
+  opacity: 0.92;
+  filter: brightness(0.95);
+}
+
+.phone-peek--right {
+  transform:
+    translate3d(
+      calc(18% + var(--px) * 0.55 + var(--shift) * 5px),
+      calc(-49% + var(--py) * -0.45 - var(--shift) * 4px),
+      -120px
+    )
+    rotateY(-22deg)
+    rotateZ(6.5deg)
+    scale(0.84);
+  opacity: 0.92;
+  filter: brightness(0.95);
+}
+
+.phone-hero {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform:
+    translate3d(calc(var(--px) * 0.35), calc(var(--py) * 0.35), 40px)
+    rotateX(var(--ty))
+    rotateY(var(--tx));
+  transition: transform 220ms ease-out;
+  will-change: transform;
+}
+
+.phone-nav {
+  margin-top: 1.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(10, 13, 16, 0.11);
+  box-shadow: 0 10px 26px rgba(6, 20, 44, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.phone-nav__btn {
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.phone-nav__btn:hover {
+  background: rgba(10, 13, 16, 0.07);
+}
+
+.phone-nav__btn:active {
+  transform: scale(0.94);
+}
+
+.phone-nav__hint {
+  min-width: 4.1rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+/* Interactive Chapters Column */
+
+.slop-chapters__head h3 {
+  font-size: clamp(2rem, 3.5vw, 3.05rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  color: var(--ink);
+}
+
+.slop-chapters__head p {
+  margin-top: 0.65rem;
+  max-width: 38ch;
+  font-size: clamp(0.98rem, 1.18vw, 1.06rem);
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+
+.chapter-list {
+  margin-top: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.chapter-item {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  text-align: left;
+  padding: 1.02rem 1.15rem 1.02rem 1.35rem;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 260ms ease,
+    border-radius 220ms ease;
+}
+
+.chapter-item::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0.82rem;
+  bottom: 0.82rem;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--blue-950) 0%, var(--blue-500) 100%);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transition: opacity 200ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapter-item:hover {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.chapter-item[aria-selected="true"] {
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 14px;
+  border-bottom-color: transparent;
+  box-shadow:
+    0 14px 34px rgba(6, 20, 44, 0.07),
+    inset 0 0 0 1px rgba(10, 13, 16, 0.08);
+}
+
+.chapter-item[aria-selected="true"]::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.chapter-item__index {
+  padding-top: 0.18rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  transition: color 200ms ease;
+}
+
+.chapter-item[aria-selected="true"] .chapter-item__index {
+  color: var(--blue-700);
+}
+
+.chapter-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.chapter-item__title {
+  font-size: 1.07rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+  opacity: 0.74;
+  transition: opacity 200ms ease;
+}
+
+.chapter-item:hover .chapter-item__title,
+.chapter-item[aria-selected="true"] .chapter-item__title {
+  opacity: 1;
+}
+
+.chapter-item__desc {
+  font-size: 0.93rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  opacity: 0.72;
+  transition: opacity 200ms ease;
+}
+
+.chapter-item[aria-selected="true"] .chapter-item__desc {
+  opacity: 1;
+}
+
+.slop-chapters__foot {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.72rem;
+}
+
 /* ── Studio & Storefront Showcase ────────────────────────────────────────── */
 
 .studio {
@@ -1152,9 +1938,18 @@ button {
 /* ── Tablet & Mobile Phone Fit (iPhone 390x844 / 375x667) ────────────────── */
 
 @media (max-width: 1020px) {
+  .slop-explorer__grid,
   .studio__grid,
   .cta-plate__grid {
     grid-template-columns: 1fr;
+  }
+
+  .phone-stage {
+    min-height: 36rem;
+  }
+
+  .slop-chapters__head {
+    max-width: 38rem;
   }
 
   .store-strip {
@@ -1206,8 +2001,8 @@ button {
   }
 
   .site-nav {
-    gap: 0.9rem;
-    font-size: 0.86rem;
+    gap: 0.72rem;
+    font-size: 0.82rem;
   }
 
   .hero__body {
@@ -1345,6 +2140,142 @@ button {
     font-size: 0.84rem;
   }
 
+  .slop-stage__inner {
+    padding-block: 3.15rem 3.25rem;
+  }
+
+  .slop-stage__head {
+    gap: 1.45rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .slop-app-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .slop-stage__intro h2 {
+    font-size: clamp(2rem, 8.6vw, 2.75rem);
+  }
+
+  .slop-store-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .slop-store-actions .store-pill {
+    min-height: 2.7rem;
+    padding: 0 0.85rem;
+    font-size: 0.86rem;
+  }
+
+  .slop-store-actions .store-pill--ghost {
+    grid-column: 1 / -1;
+  }
+
+  .slop-film {
+    border-radius: 16px;
+  }
+
+  .slop-film__controls {
+    right: 0.65rem;
+    bottom: 0.75rem;
+    gap: 0.42rem;
+  }
+
+  .film-btn {
+    min-width: 2.15rem;
+    min-height: 2.15rem;
+    padding: 0 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .film-btn--label {
+    padding: 0 0.8rem;
+  }
+
+  .slop-explorer {
+    padding-block: 3.35rem 3.65rem;
+  }
+
+  .slop-explorer__grid {
+    gap: 2.15rem;
+  }
+
+  .phone-stage {
+    min-height: auto;
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .iphone-shell--hero {
+    width: min(63vw, 240px);
+    padding: 7px;
+    border-radius: 40px;
+  }
+
+  .iphone-shell--hero .iphone-screen {
+    border-radius: 33px;
+    clip-path: inset(0 round 33px);
+  }
+
+  .iphone-shell--hero .iphone-screen::before {
+    border-width: 3px;
+  }
+
+  .iphone-shell--peek {
+    width: min(41vw, 156px);
+    padding: 5.5px;
+    border-radius: 28px;
+  }
+
+  .iphone-shell--peek .iphone-screen {
+    border-radius: 23px;
+    clip-path: inset(0 round 23px);
+  }
+
+  .phone-peek--left {
+    transform:
+      translate3d(-112%, -50%, -120px)
+      rotateY(20deg)
+      rotateZ(-6.5deg)
+      scale(0.86);
+    opacity: 0.92;
+  }
+
+  .phone-peek--right {
+    transform:
+      translate3d(12%, -50%, -120px)
+      rotateY(-20deg)
+      rotateZ(6.5deg)
+      scale(0.86);
+    opacity: 0.92;
+  }
+
+  .phone-nav {
+    margin-top: 1.15rem;
+  }
+
+  .chapter-item {
+    grid-template-columns: 1.95rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0.92rem 0.95rem 0.92rem 1.2rem;
+  }
+
+  .chapter-item__title {
+    font-size: 1rem;
+  }
+
+  .chapter-item__desc {
+    font-size: 0.89rem;
+  }
+
+  .slop-chapters__foot .store-pill {
+    flex: 1 1 auto;
+  }
+
   .store-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1381,11 +2312,18 @@ button {
 
   .deck-card,
   .hero-orb,
+  .phone-peek,
+  .phone-hero,
+  .iphone-track,
   .reveal-pending,
   .reveal-done {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
+  }
+
+  .reveal-pending,
+  .reveal-done {
     transform: none;
   }
 

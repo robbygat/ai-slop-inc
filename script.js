@@ -231,6 +231,323 @@
   window.addEventListener("load", syncHeroVideos);
   syncHeroVideos();
 
+  // Slop.game 16:9 Cinema Showcase Film controller (play/pause, sound toggle, live progress bar)
+  const filmRoot = document.querySelector("[data-slop-film]");
+  if (filmRoot) {
+    const filmVideo = filmRoot.querySelector("[data-film-video]");
+    const playBtn = filmRoot.querySelector("[data-film-play]");
+    const soundBtn = filmRoot.querySelector("[data-film-sound]");
+    const soundLabel = filmRoot.querySelector("[data-film-sound-label]");
+    const progressFill = filmRoot.querySelector("[data-film-progress]");
+
+    if (filmVideo) {
+      let filmVisible = !("IntersectionObserver" in window);
+      let userPaused = false;
+      let progressRaf = 0;
+
+      function updateFilmUI() {
+        const paused = filmVideo.paused;
+        filmRoot.classList.toggle("is-paused", paused);
+        if (playBtn) {
+          playBtn.setAttribute("aria-pressed", String(!paused));
+          playBtn.setAttribute(
+            "aria-label",
+            paused ? "Play showcase film" : "Pause showcase film",
+          );
+        }
+
+        const unmuted = !filmVideo.muted;
+        filmRoot.classList.toggle("is-unmuted", unmuted);
+        if (soundBtn) {
+          soundBtn.setAttribute("aria-pressed", String(unmuted));
+          soundBtn.setAttribute(
+            "aria-label",
+            unmuted ? "Mute showcase film" : "Unmute showcase film",
+          );
+        }
+        if (soundLabel) {
+          soundLabel.textContent = unmuted ? "Mute" : "Sound";
+        }
+      }
+
+      function tickProgress() {
+        progressRaf = 0;
+        if (progressFill && filmVideo.duration > 0) {
+          const ratio = Math.min(1, Math.max(0, filmVideo.currentTime / filmVideo.duration));
+          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+        if (!filmVideo.paused && !document.hidden && filmVisible) {
+          progressRaf = window.requestAnimationFrame(tickProgress);
+        }
+      }
+
+      function syncFilmPlayback() {
+        const shouldPlay =
+          filmVisible &&
+          !document.hidden &&
+          !userPaused &&
+          !motionPreference.matches &&
+          !navigator.connection?.saveData;
+
+        if (shouldPlay) {
+          filmVideo
+            .play()
+            .then(() => {
+              updateFilmUI();
+              if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
+            })
+            .catch(() => {
+              updateFilmUI();
+            });
+        } else {
+          filmVideo.pause();
+          updateFilmUI();
+        }
+      }
+
+      function toggleFilmPlay() {
+        if (filmVideo.paused) {
+          userPaused = false;
+          filmVideo
+            .play()
+            .then(() => {
+              updateFilmUI();
+              if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
+            })
+            .catch(() => {
+              updateFilmUI();
+            });
+        } else {
+          userPaused = true;
+          filmVideo.pause();
+          updateFilmUI();
+        }
+      }
+
+      playBtn?.addEventListener("click", toggleFilmPlay);
+      filmVideo.addEventListener("click", toggleFilmPlay);
+
+      soundBtn?.addEventListener("click", () => {
+        filmVideo.muted = !filmVideo.muted;
+        if (!filmVideo.muted && filmVideo.paused) {
+          userPaused = false;
+          filmVideo.play().catch(() => {});
+        }
+        updateFilmUI();
+        if (!filmVideo.paused && !progressRaf) {
+          progressRaf = window.requestAnimationFrame(tickProgress);
+        }
+      });
+
+      filmVideo.addEventListener("play", () => {
+        updateFilmUI();
+        if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
+      });
+      filmVideo.addEventListener("pause", updateFilmUI);
+      filmVideo.addEventListener("timeupdate", () => {
+        if (progressFill && filmVideo.duration > 0) {
+          const ratio = Math.min(1, Math.max(0, filmVideo.currentTime / filmVideo.duration));
+          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(
+          ([entry]) => {
+            filmVisible = entry.isIntersecting;
+            syncFilmPlayback();
+          },
+          { threshold: 0.2 },
+        ).observe(filmRoot);
+      }
+
+      document.addEventListener("visibilitychange", syncFilmPlayback);
+      motionPreference.addEventListener?.("change", syncFilmPlayback);
+      updateFilmUI();
+      syncFilmPlayback();
+    }
+  }
+
+  // Interactive 3D Titanium iPhone 17 Pro App Explorer (vertical swipe + chapter tabs + 3D parallax)
+  const explorer = document.querySelector("[data-slop-explorer]");
+  if (explorer) {
+    const phoneStage = explorer.querySelector("[data-phone-stage]");
+    const viewport = explorer.querySelector("[data-phone-viewport]");
+    const track = explorer.querySelector("[data-phone-track]");
+    const slides = track ? [...track.querySelectorAll(".iphone-slide")] : [];
+    const chapters = [...explorer.querySelectorAll("[data-chapter]")];
+    const prevBtn = explorer.querySelector("[data-phone-prev]");
+    const nextBtn = explorer.querySelector("[data-phone-next]");
+    const counter = explorer.querySelector("[data-phone-counter]");
+
+    if (track && slides.length) {
+      let activeSlide = 0;
+      let explorerVisible = !("IntersectionObserver" in window);
+      const totalSlides = slides.length;
+
+      function syncSlideVideos() {
+        const allowPlay =
+          explorerVisible &&
+          !document.hidden &&
+          !motionPreference.matches &&
+          !navigator.connection?.saveData;
+
+        slides.forEach((slide, idx) => {
+          const vid = slide.querySelector("[data-slide-video]");
+          if (!vid) return;
+          vid.muted = true;
+          if (idx === activeSlide && allowPlay) {
+            vid.play().catch(() => {});
+          } else {
+            vid.pause();
+          }
+        });
+      }
+
+      function goToSlide(index) {
+        activeSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+        track.style.transform = `translate3d(0, ${-activeSlide * 100}%, 0)`;
+
+        chapters.forEach((btn) => {
+          const idx = Number(btn.dataset.chapter);
+          btn.setAttribute("aria-selected", String(idx === activeSlide));
+        });
+
+        if (counter) {
+          counter.textContent = `${String(activeSlide + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+        }
+
+        if (phoneStage) {
+          phoneStage.style.setProperty("--shift", String(activeSlide - 2));
+        }
+
+        syncSlideVideos();
+      }
+
+      chapters.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToSlide(Number(btn.dataset.chapter));
+        });
+        btn.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+            event.preventDefault();
+            const next = (activeSlide + 1) % totalSlides;
+            goToSlide(next);
+            chapters[next]?.focus();
+          } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            const prev = (activeSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(prev);
+            chapters[prev]?.focus();
+          }
+        });
+      });
+
+      prevBtn?.addEventListener("click", () => goToSlide(activeSlide - 1));
+      nextBtn?.addEventListener("click", () => goToSlide(activeSlide + 1));
+
+      if (viewport) {
+        viewport.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown" || event.key === "PageDown") {
+            event.preventDefault();
+            goToSlide(activeSlide + 1);
+          } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+            event.preventDefault();
+            goToSlide(activeSlide - 1);
+          }
+        });
+
+        // Native-feeling vertical drag & swipe directly on the iPhone OLED viewport
+        let pointerActive = false;
+        let dragStartY = 0;
+        let dragDeltaY = 0;
+        let dragStartTime = 0;
+        let activePointerId = -1;
+
+        viewport.addEventListener("pointerdown", (event) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointerActive = true;
+          activePointerId = event.pointerId;
+          dragStartY = event.clientY;
+          dragDeltaY = 0;
+          dragStartTime = performance.now();
+          viewport.classList.add("is-dragging");
+          viewport.setPointerCapture?.(event.pointerId);
+        });
+
+        viewport.addEventListener("pointermove", (event) => {
+          if (!pointerActive || event.pointerId !== activePointerId) return;
+          dragDeltaY = event.clientY - dragStartY;
+          const h = viewport.clientHeight || 520;
+          const pct = (dragDeltaY / h) * 100;
+          const clampedPct = Math.max(-42, Math.min(42, pct));
+          track.style.transform = `translate3d(0, ${-activeSlide * 100 + clampedPct}%, 0)`;
+        });
+
+        function finishDrag(event) {
+          if (!pointerActive || event.pointerId !== activePointerId) return;
+          pointerActive = false;
+          viewport.classList.remove("is-dragging");
+          viewport.releasePointerCapture?.(event.pointerId);
+
+          const dt = Math.max(1, performance.now() - dragStartTime);
+          const velocity = Math.abs(dragDeltaY) / dt;
+          if (Math.abs(dragDeltaY) > 42 || (Math.abs(dragDeltaY) > 18 && velocity > 0.35)) {
+            goToSlide(dragDeltaY < 0 ? activeSlide + 1 : activeSlide - 1);
+          } else {
+            goToSlide(activeSlide);
+          }
+          dragDeltaY = 0;
+        }
+
+        viewport.addEventListener("pointerup", finishDrag);
+        viewport.addEventListener("pointercancel", finishDrag);
+      }
+
+      // Subtle 3D specular tilt & flanking phone depth parallax on desktop pointer hover
+      if (
+        phoneStage &&
+        window.matchMedia("(pointer: fine)").matches &&
+        !motionPreference.matches
+      ) {
+        phoneStage.addEventListener(
+          "pointermove",
+          (event) => {
+            const rect = phoneStage.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const nx = (event.clientX - rect.left) / rect.width - 0.5;
+            const ny = (event.clientY - rect.top) / rect.height - 0.5;
+            phoneStage.style.setProperty("--tx", `${(nx * 9).toFixed(2)}deg`);
+            phoneStage.style.setProperty("--ty", `${(-ny * 7).toFixed(2)}deg`);
+            phoneStage.style.setProperty("--px", `${(nx * -18).toFixed(2)}px`);
+            phoneStage.style.setProperty("--py", `${(ny * -14).toFixed(2)}px`);
+          },
+          { passive: true },
+        );
+        phoneStage.addEventListener("pointerleave", () => {
+          phoneStage.style.setProperty("--tx", "0deg");
+          phoneStage.style.setProperty("--ty", "0deg");
+          phoneStage.style.setProperty("--px", "0px");
+          phoneStage.style.setProperty("--py", "0px");
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(
+          ([entry]) => {
+            explorerVisible = entry.isIntersecting;
+            syncSlideVideos();
+          },
+          { threshold: 0.15 },
+        ).observe(explorer);
+      }
+
+      document.addEventListener("visibilitychange", syncSlideVideos);
+      motionPreference.addEventListener?.("change", syncSlideVideos);
+      goToSlide(0);
+    }
+  }
+
   // Gentle scroll reveal for editorial sections
   if ("IntersectionObserver" in window && !motionPreference.matches) {
     const revealNodes = document.querySelectorAll("[data-reveal]");
