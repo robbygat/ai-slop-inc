@@ -54,9 +54,9 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=20261205-2" />
-    <script src="./shader.js?v=20261205-2" defer></script>
-    <script src="./script.js?v=20261205-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261206-2" />
+    <script src="./shader.js?v=20261206-2" defer></script>
+    <script src="./script.js?v=20261206-2" defer></script>
     <title>AI Slop Inc.</title>
   </head>
   <body>
@@ -344,38 +344,234 @@
       <section
         class="slop-showcase"
         id="slop-app"
+        data-slop-showcase
         aria-labelledby="slop-app-title"
       >
-        <div class="slop-stage holo-stage">
-          <canvas
-            class="holo-stage__canvas"
-            data-holo-canvas="showcase"
-            aria-hidden="true"
-          ></canvas>
+        <div class="slop-vitrine__ambient" aria-hidden="true"></div>
 
-          <div class="container slop-stage__inner">
-            <div class="slop-stage__head" data-reveal>
-              <div class="slop-stage__intro">
-                <div class="slop-badge-row">
-                  <img
-                    class="slop-app-icon"
-                    src="./assets/slop-app/slop-app-icon.png?v=20261205-2"
-                    width="56"
-                    height="56"
-                    alt="Slop.game app icon"
-                  />
-                  <div class="slop-badge-meta">
-                    <span class="slop-badge-name">Slop.game</span>
-                    <span class="slop-badge-platforms">iOS · Android · Web</span>
+        <div class="container slop-vitrine__inner">
+          <div class="slop-vitrine__grid" data-reveal>
+            <!-- Centerpiece Titanium iPhone playing the brand-new 60fps launch reel directly inside the OLED screen -->
+            <div class="phone-stage" data-phone-stage data-active-slide="0">
+              <div class="phone-stage__glow" aria-hidden="true"></div>
+
+              <!-- Flanking angled titanium peek phones (Desktop only — hidden cleanly on mobile phones) -->
+              <div class="phone-peek phone-peek--left" aria-hidden="true">
+                <div class="iphone-shell iphone-shell--peek">
+                  <div class="iphone-screen">
+                    <span class="iphone-island iphone-island--peek"></span>
+                    <img
+                      src="./assets/slop-app/peek-duneglide.jpg?v=20261206-2"
+                      width="540"
+                      height="960"
+                      alt=""
+                      loading="lazy"
+                    />
                   </div>
                 </div>
-                <h2 id="slop-app-title">A new game. Every&nbsp;swipe.</h2>
-                <p class="slop-stage__lede">
-                  Our flagship mobile app. Swipe into instant 3D games with zero
-                  installs, chase global crowns, customize your Slop, or publish
-                  your own game straight to the feed.
-                </p>
               </div>
+
+              <div class="phone-peek phone-peek--right" aria-hidden="true">
+                <div class="iphone-shell iphone-shell--peek">
+                  <div class="iphone-screen">
+                    <span class="iphone-island iphone-island--peek"></span>
+                    <img
+                      src="./assets/slop-app/screen-social.jpg?v=20261206-2"
+                      width="540"
+                      height="960"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Brushed Natural Titanium iPhone 17 Pro -->
+              <div class="phone-hero" data-phone-hero>
+                <div class="iphone-shell iphone-shell--hero">
+                  <span class="iphone-btn iphone-btn--action" aria-hidden="true"></span>
+                  <span class="iphone-btn iphone-btn--vol-up" aria-hidden="true"></span>
+                  <span class="iphone-btn iphone-btn--vol-down" aria-hidden="true"></span>
+                  <span class="iphone-btn iphone-btn--power" aria-hidden="true"></span>
+
+                  <div
+                    class="iphone-screen iphone-screen--interactive"
+                    data-phone-viewport
+                    tabindex="0"
+                    role="region"
+                    aria-label="Slop.game inside iPhone. Swipe vertically or pick a screen."
+                  >
+                    <span class="iphone-island" aria-hidden="true"></span>
+
+                    <div class="iphone-track" data-phone-track>
+                      <div class="iphone-slide" data-slide="0">
+                        <video
+                          class="iphone-film-video"
+                          muted
+                          loop
+                          playsinline
+                          autoplay
+                          preload="metadata"
+                          poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-2"
+                          data-film-video
+                          data-slide-video
+                        >
+                          <source
+                            src="./assets/slop-app/slop-launch-reel.mp4?v=20261206-2"
+                            type="video/mp4"
+                          />
+                        </video>
+                      </div>
+
+                      <div class="iphone-slide" data-slide="1">
+                        <video
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-2"
+                          data-slide-video
+                        >
+                          <source
+                            src="./assets/slop-app/screen-gameplay.mp4?v=20261206-2"
+                            type="video/mp4"
+                          />
+                        </video>
+                      </div>
+
+                      <div class="iphone-slide" data-slide="2">
+                        <img
+                          src="./assets/slop-app/screen-challenges.jpg?v=20261206-2"
+                          width="540"
+                          height="960"
+                          alt="Slop.game Challenges screen"
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <div class="iphone-slide" data-slide="3">
+                        <video
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          poster="./assets/slop-app/screen-crowns.jpg?v=20261206-2"
+                          data-slide-video
+                        >
+                          <source
+                            src="./assets/slop-app/screen-crowns.mp4?v=20261206-2"
+                            type="video/mp4"
+                          />
+                        </video>
+                      </div>
+
+                      <div class="iphone-slide" data-slide="4">
+                        <video
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          poster="./assets/slop-app/screen-shop.jpg?v=20261206-2"
+                          data-slide-video
+                        >
+                          <source
+                            src="./assets/slop-app/screen-shop.mp4?v=20261206-2"
+                            type="video/mp4"
+                          />
+                        </video>
+                      </div>
+
+                      <div class="iphone-slide" data-slide="5">
+                        <video
+                          muted
+                          loop
+                          playsinline
+                          preload="metadata"
+                          poster="./assets/slop-app/screen-profile.jpg?v=20261206-2"
+                          data-slide-video
+                        >
+                          <source
+                            src="./assets/slop-app/screen-profile.mp4?v=20261206-2"
+                            type="video/mp4"
+                          />
+                        </video>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Minimal Frosted-Obsidian Playback Dock directly beneath the iPhone -->
+                <div class="phone-dock" data-phone-dock>
+                  <button
+                    type="button"
+                    class="dock-btn dock-btn--icon"
+                    data-film-play
+                    aria-label="Pause video"
+                    aria-pressed="true"
+                  >
+                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="5" width="4" height="14" rx="1.2" />
+                      <rect x="14" y="5" width="4" height="14" rx="1.2" />
+                    </svg>
+                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M8 5.2v13.6L19 12 8 5.2z" />
+                    </svg>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="dock-scrub"
+                    data-film-scrub
+                    aria-label="Seek video"
+                  >
+                    <span class="dock-scrub__track">
+                      <span class="dock-scrub__fill" data-film-progress></span>
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="dock-btn dock-btn--sound"
+                    data-film-sound
+                    aria-label="Unmute video"
+                    aria-pressed="false"
+                  >
+                    <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                      <line x1="22" y1="9" x2="16" y2="15" />
+                      <line x1="16" y1="9" x2="22" y2="15" />
+                    </svg>
+                    <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                      <path d="M19 5a10 10 0 0 1 0 14" />
+                    </svg>
+                    <span data-film-sound-label>Sound</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Clean, Restraint-First Brand Panel (Zero Numbered Lists, Zero Fluff) -->
+            <div class="slop-panel">
+              <div class="slop-badge-row">
+                <img
+                  class="slop-app-icon"
+                  src="./assets/slop-app/slop-icon-cobalt.png?v=20261206-2"
+                  width="60"
+                  height="60"
+                  alt="Slop.game app icon"
+                />
+                <div class="slop-badge-meta">
+                  <span class="slop-badge-platforms">iOS · Android · Web</span>
+                </div>
+              </div>
+
+              <h2 id="slop-app-title">Slop.game</h2>
+              <p class="slop-panel__lede">
+                Instant 3D games in a vertical feed. Play without installs, win
+                crowns, customize your character, and ship your own games.
+              </p>
 
               <div class="slop-store-actions">
                 <a
@@ -413,337 +609,30 @@
                   <span>slop.game ↗</span>
                 </a>
               </div>
-            </div>
 
-            <div class="slop-film" data-slop-film data-reveal>
-              <video
-                class="slop-film__video"
-                muted
-                loop
-                playsinline
-                autoplay
-                preload="metadata"
-                poster="./assets/slop-app/slop-app-poster.jpg?v=20261205-2"
-                data-film-video
+              <div
+                class="screen-pills"
+                role="tablist"
+                aria-label="Switch iPhone view"
               >
-                <source
-                  src="./assets/slop-app/slop-app-showcase.mp4?v=20261205-2"
-                  type="video/mp4"
-                />
-              </video>
-
-              <div class="slop-film__progress" aria-hidden="true">
-                <span class="slop-film__progress-fill" data-film-progress></span>
-              </div>
-
-              <div class="slop-film__controls">
-                <button
-                  type="button"
-                  class="film-btn"
-                  data-film-play
-                  aria-label="Pause showcase film"
-                  aria-pressed="true"
-                >
-                  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="5" width="4" height="14" rx="1.2" />
-                    <rect x="14" y="5" width="4" height="14" rx="1.2" />
-                  </svg>
-                  <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5.2v13.6L19 12 8 5.2z" />
-                  </svg>
+                <button type="button" class="screen-pill" role="tab" aria-selected="true" data-chapter="0">
+                  Reel
                 </button>
-                <button
-                  type="button"
-                  class="film-btn film-btn--label"
-                  data-film-sound
-                  aria-label="Unmute showcase film"
-                  aria-pressed="false"
-                >
-                  <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                    <line x1="22" y1="9" x2="16" y2="15" />
-                    <line x1="16" y1="9" x2="22" y2="15" />
-                  </svg>
-                  <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                    <path d="M19 5a10 10 0 0 1 0 14" />
-                  </svg>
-                  <span data-film-sound-label>Sound</span>
+                <button type="button" class="screen-pill" role="tab" aria-selected="false" data-chapter="1">
+                  Games
                 </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slop-explorer" data-slop-explorer>
-          <div class="container">
-            <div class="slop-explorer__grid" data-reveal>
-              <div class="phone-stage" data-phone-stage>
-                <div class="phone-stage__glow" aria-hidden="true"></div>
-
-                <!-- Left angled titanium peek phone -->
-                <div class="phone-peek phone-peek--left" aria-hidden="true">
-                  <div class="iphone-shell iphone-shell--peek">
-                    <div class="iphone-screen">
-                      <img
-                        src="./assets/slop-app/screen-stone-skip.jpg?v=20261205-2"
-                        width="520"
-                        height="1130"
-                        alt=""
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right angled titanium peek phone -->
-                <div class="phone-peek phone-peek--right" aria-hidden="true">
-                  <div class="iphone-shell iphone-shell--peek">
-                    <div class="iphone-screen">
-                      <img
-                        src="./assets/slop-app/screen-lagoon.jpg?v=20261205-2"
-                        width="520"
-                        height="1130"
-                        alt=""
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Center Interactive Titanium iPhone 17 Pro -->
-                <div class="phone-hero" data-phone-hero>
-                  <div class="iphone-shell iphone-shell--hero">
-                    <span class="iphone-btn iphone-btn--action" aria-hidden="true"></span>
-                    <span class="iphone-btn iphone-btn--vol-up" aria-hidden="true"></span>
-                    <span class="iphone-btn iphone-btn--vol-down" aria-hidden="true"></span>
-                    <span class="iphone-btn iphone-btn--power" aria-hidden="true"></span>
-
-                    <div
-                      class="iphone-screen iphone-screen--interactive"
-                      data-phone-viewport
-                      tabindex="0"
-                      role="region"
-                      aria-label="Interactive Slop.game mobile app preview. Drag or swipe vertically to switch screens."
-                    >
-                      <div class="iphone-track" data-phone-track>
-                        <div class="iphone-slide" data-slide="0">
-                          <video
-                            muted
-                            loop
-                            playsinline
-                            autoplay
-                            preload="metadata"
-                            poster="./assets/slop-app/screen-lagoon.jpg?v=20261205-2"
-                            data-slide-video
-                          >
-                            <source
-                              src="./assets/slop-app/phone-feed.mp4?v=20261205-2"
-                              type="video/mp4"
-                            />
-                          </video>
-                        </div>
-
-                        <div class="iphone-slide" data-slide="1">
-                          <video
-                            muted
-                            loop
-                            playsinline
-                            preload="metadata"
-                            poster="./assets/slop-app/screen-stone-skip.jpg?v=20261205-2"
-                            data-slide-video
-                          >
-                            <source
-                              src="./assets/slop-app/phone-games.mp4?v=20261205-2"
-                              type="video/mp4"
-                            />
-                          </video>
-                        </div>
-
-                        <div class="iphone-slide" data-slide="2">
-                          <img
-                            src="./assets/slop-app/screen-community.jpg?v=20261205-2"
-                            width="520"
-                            height="1130"
-                            alt="Slop.game Community catalog showing dozens of playable games"
-                            loading="lazy"
-                          />
-                        </div>
-
-                        <div class="iphone-slide" data-slide="3">
-                          <img
-                            src="./assets/slop-app/screen-neko.jpg?v=20261205-2"
-                            width="520"
-                            height="1130"
-                            alt="Slop.game Shop previewing the 3D Neko Slop character shell"
-                            loading="lazy"
-                          />
-                        </div>
-
-                        <div class="iphone-slide" data-slide="4">
-                          <img
-                            src="./assets/slop-app/screen-creator.jpg?v=20261205-2"
-                            width="520"
-                            height="1130"
-                            alt="Slop.game Profile with 80 Crowns, global rank #2, Make a game, and Connect a computer"
-                            loading="lazy"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="phone-nav" aria-label="Swipe phone screen">
-                    <button
-                      type="button"
-                      class="phone-nav__btn"
-                      data-phone-prev
-                      aria-label="Previous app screen"
-                    >
-                      ↑
-                    </button>
-                    <span class="phone-nav__hint" data-phone-counter>01 / 05</span>
-                    <button
-                      type="button"
-                      class="phone-nav__btn"
-                      data-phone-next
-                      aria-label="Next app screen"
-                    >
-                      ↓
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="slop-chapters">
-                <div class="slop-chapters__head">
-                  <h3>Inside the app.</h3>
-                  <p>
-                    Swipe the iPhone or pick a screen to explore the live
-                    iOS &amp; Android build.
-                  </p>
-                </div>
-
-                <div
-                  class="chapter-list"
-                  role="tablist"
-                  aria-label="Slop.game app screens"
-                >
-                  <button
-                    type="button"
-                    class="chapter-item"
-                    role="tab"
-                    aria-selected="true"
-                    data-chapter="0"
-                  >
-                    <span class="chapter-item__index">01</span>
-                    <span class="chapter-item__body">
-                      <span class="chapter-item__title">Playable vertical feed</span>
-                      <span class="chapter-item__desc">
-                        Live 3D games that launch the moment you stop scrolling.
-                        No installs, no loading walls.
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="chapter-item"
-                    role="tab"
-                    aria-selected="false"
-                    data-chapter="1"
-                  >
-                    <span class="chapter-item__index">02</span>
-                    <span class="chapter-item__body">
-                      <span class="chapter-item__title">Every swipe, a new world</span>
-                      <span class="chapter-item__desc">
-                        Wingsuit dives, canyon jets, street skating, helix drops,
-                        and crowd runners — all playable in one tap.
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="chapter-item"
-                    role="tab"
-                    aria-selected="false"
-                    data-chapter="2"
-                  >
-                    <span class="chapter-item__index">03</span>
-                    <span class="chapter-item__body">
-                      <span class="chapter-item__title">Community catalog</span>
-                      <span class="chapter-item__desc">
-                        Browse hundreds of creator-built games, newest drops,
-                        and trending leaderboard chases.
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="chapter-item"
-                    role="tab"
-                    aria-selected="false"
-                    data-chapter="3"
-                  >
-                    <span class="chapter-item__index">04</span>
-                    <span class="chapter-item__body">
-                      <span class="chapter-item__title">Customize your 3D Slop</span>
-                      <span class="chapter-item__desc">
-                        Preview and collect 3D shells, paints, faces, and glows
-                        that represent you across leaderboards.
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="chapter-item"
-                    role="tab"
-                    aria-selected="false"
-                    data-chapter="4"
-                  >
-                    <span class="chapter-item__index">05</span>
-                    <span class="chapter-item__body">
-                      <span class="chapter-item__title">Crowns, offline &amp; creation</span>
-                      <span class="chapter-item__desc">
-                        Hold global crowns, save games for offline play, or
-                        connect your computer to ship your own game to the feed.
-                      </span>
-                    </span>
-                  </button>
-                </div>
-
-                <div class="slop-chapters__foot">
-                  <a
-                    class="store-pill store-pill--dark"
-                    href="https://apps.apple.com/us/app/slop-game/id6783292057"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path
-                        d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
-                      />
-                    </svg>
-                    <span>Download for iOS</span>
-                  </a>
-                  <a
-                    class="store-pill store-pill--outline"
-                    href="https://play.google.com/store/apps/details?id=game.slop.api"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path
-                        d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"
-                      />
-                    </svg>
-                    <span>Google Play</span>
-                  </a>
-                </div>
+                <button type="button" class="screen-pill" role="tab" aria-selected="false" data-chapter="2">
+                  Challenges
+                </button>
+                <button type="button" class="screen-pill" role="tab" aria-selected="false" data-chapter="3">
+                  Crowns
+                </button>
+                <button type="button" class="screen-pill" role="tab" aria-selected="false" data-chapter="4">
+                  Shop
+                </button>
+                <button type="button" class="screen-pill" role="tab" aria-selected="false" data-chapter="5">
+                  Profile
+                </button>
               </div>
             </div>
           </div>

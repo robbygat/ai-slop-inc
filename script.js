@@ -231,220 +231,215 @@
   window.addEventListener("load", syncHeroVideos);
   syncHeroVideos();
 
-  // Slop.game 16:9 Cinema Showcase Film controller (play/pause, sound toggle, live progress bar)
-  const filmRoot = document.querySelector("[data-slop-film]");
-  if (filmRoot) {
-    const filmVideo = filmRoot.querySelector("[data-film-video]");
-    const playBtn = filmRoot.querySelector("[data-film-play]");
-    const soundBtn = filmRoot.querySelector("[data-film-sound]");
-    const soundLabel = filmRoot.querySelector("[data-film-sound-label]");
-    const progressFill = filmRoot.querySelector("[data-film-progress]");
+  // Unified Slop.game Obsidian iPhone Vitrine controller
+  // Plays the 60fps launch film directly inside the Titanium iPhone + vertical swipe between live app screens
+  const showcase = document.querySelector("[data-slop-showcase]");
+  if (showcase) {
+    const phoneStage = showcase.querySelector("[data-phone-stage]");
+    const viewport = showcase.querySelector("[data-phone-viewport]");
+    const track = showcase.querySelector("[data-phone-track]");
+    const slides = track ? [...track.querySelectorAll(".iphone-slide")] : [];
+    const pills = [...showcase.querySelectorAll("[data-chapter]")];
+    const dock = showcase.querySelector("[data-phone-dock]");
+    const filmVideo = showcase.querySelector("[data-film-video]");
+    const playBtn = showcase.querySelector("[data-film-play]");
+    const soundBtn = showcase.querySelector("[data-film-sound]");
+    const soundLabel = showcase.querySelector("[data-film-sound-label]");
+    const scrubBtn = showcase.querySelector("[data-film-scrub]");
+    const progressFill = showcase.querySelector("[data-film-progress]");
 
-    if (filmVideo) {
-      let filmVisible = !("IntersectionObserver" in window);
+    const glowPalette = [
+      "44, 128, 255",  // 0: Launch Reel (cobalt oceanic)
+      "34, 184, 232",  // 1: Games (lagoon turquoise)
+      "238, 174, 52",  // 2: Challenges (crown gold)
+      "244, 188, 56",  // 3: Crowns (3D gold)
+      "138, 96, 255",  // 4: Shop (luminous 3D neon)
+      "66, 134, 245",  // 5: Profile (Slop cobalt)
+    ];
+
+    if (track && slides.length) {
+      let activeSlide = 0;
+      let showcaseVisible = !("IntersectionObserver" in window);
       let userPaused = false;
       let progressRaf = 0;
+      const totalSlides = slides.length;
 
-      function updateFilmUI() {
-        const paused = filmVideo.paused;
-        filmRoot.classList.toggle("is-paused", paused);
+      function activeVideo() {
+        return slides[activeSlide]?.querySelector("[data-slide-video]") || null;
+      }
+
+      function updateDockUI() {
+        const curVid = activeVideo();
+        const isPaused = curVid ? curVid.paused : true;
+        dock?.classList.toggle("is-paused", isPaused);
+        dock?.classList.toggle("is-screens-mode", activeSlide !== 0);
+
         if (playBtn) {
-          playBtn.setAttribute("aria-pressed", String(!paused));
-          playBtn.setAttribute(
-            "aria-label",
-            paused ? "Play showcase film" : "Pause showcase film",
-          );
+          playBtn.setAttribute("aria-pressed", String(!isPaused));
+          playBtn.setAttribute("aria-label", isPaused ? "Play video" : "Pause video");
         }
 
-        const unmuted = !filmVideo.muted;
-        filmRoot.classList.toggle("is-unmuted", unmuted);
+        const isUnmuted = Boolean(filmVideo && !filmVideo.muted && activeSlide === 0);
+        dock?.classList.toggle("is-unmuted", isUnmuted);
         if (soundBtn) {
-          soundBtn.setAttribute("aria-pressed", String(unmuted));
-          soundBtn.setAttribute(
-            "aria-label",
-            unmuted ? "Mute showcase film" : "Unmute showcase film",
-          );
+          soundBtn.setAttribute("aria-pressed", String(isUnmuted));
+          soundBtn.setAttribute("aria-label", isUnmuted ? "Mute video" : "Unmute video");
         }
         if (soundLabel) {
-          soundLabel.textContent = unmuted ? "Mute" : "Sound";
+          soundLabel.textContent = isUnmuted ? "Mute" : "Sound";
         }
       }
 
       function tickProgress() {
         progressRaf = 0;
-        if (progressFill && filmVideo.duration > 0) {
-          const ratio = Math.min(1, Math.max(0, filmVideo.currentTime / filmVideo.duration));
+        const vid = activeVideo() || filmVideo;
+        if (progressFill && vid && vid.duration > 0) {
+          const ratio = Math.min(1, Math.max(0, vid.currentTime / vid.duration));
           progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
         }
-        if (!filmVideo.paused && !document.hidden && filmVisible) {
+        if (vid && !vid.paused && !document.hidden && showcaseVisible) {
           progressRaf = window.requestAnimationFrame(tickProgress);
         }
       }
-
-      function syncFilmPlayback() {
-        const shouldPlay =
-          filmVisible &&
-          !document.hidden &&
-          !userPaused &&
-          !motionPreference.matches &&
-          !navigator.connection?.saveData;
-
-        if (shouldPlay) {
-          filmVideo
-            .play()
-            .then(() => {
-              updateFilmUI();
-              if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
-            })
-            .catch(() => {
-              updateFilmUI();
-            });
-        } else {
-          filmVideo.pause();
-          updateFilmUI();
-        }
-      }
-
-      function toggleFilmPlay() {
-        if (filmVideo.paused) {
-          userPaused = false;
-          filmVideo
-            .play()
-            .then(() => {
-              updateFilmUI();
-              if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
-            })
-            .catch(() => {
-              updateFilmUI();
-            });
-        } else {
-          userPaused = true;
-          filmVideo.pause();
-          updateFilmUI();
-        }
-      }
-
-      playBtn?.addEventListener("click", toggleFilmPlay);
-      filmVideo.addEventListener("click", toggleFilmPlay);
-
-      soundBtn?.addEventListener("click", () => {
-        filmVideo.muted = !filmVideo.muted;
-        if (!filmVideo.muted && filmVideo.paused) {
-          userPaused = false;
-          filmVideo.play().catch(() => {});
-        }
-        updateFilmUI();
-        if (!filmVideo.paused && !progressRaf) {
-          progressRaf = window.requestAnimationFrame(tickProgress);
-        }
-      });
-
-      filmVideo.addEventListener("play", () => {
-        updateFilmUI();
-        if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
-      });
-      filmVideo.addEventListener("pause", updateFilmUI);
-      filmVideo.addEventListener("timeupdate", () => {
-        if (progressFill && filmVideo.duration > 0) {
-          const ratio = Math.min(1, Math.max(0, filmVideo.currentTime / filmVideo.duration));
-          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-        }
-      });
-
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(
-          ([entry]) => {
-            filmVisible = entry.isIntersecting;
-            syncFilmPlayback();
-          },
-          { threshold: 0.2 },
-        ).observe(filmRoot);
-      }
-
-      document.addEventListener("visibilitychange", syncFilmPlayback);
-      motionPreference.addEventListener?.("change", syncFilmPlayback);
-      updateFilmUI();
-      syncFilmPlayback();
-    }
-  }
-
-  // Interactive 3D Titanium iPhone 17 Pro App Explorer (vertical swipe + chapter tabs + 3D parallax)
-  const explorer = document.querySelector("[data-slop-explorer]");
-  if (explorer) {
-    const phoneStage = explorer.querySelector("[data-phone-stage]");
-    const viewport = explorer.querySelector("[data-phone-viewport]");
-    const track = explorer.querySelector("[data-phone-track]");
-    const slides = track ? [...track.querySelectorAll(".iphone-slide")] : [];
-    const chapters = [...explorer.querySelectorAll("[data-chapter]")];
-    const prevBtn = explorer.querySelector("[data-phone-prev]");
-    const nextBtn = explorer.querySelector("[data-phone-next]");
-    const counter = explorer.querySelector("[data-phone-counter]");
-
-    if (track && slides.length) {
-      let activeSlide = 0;
-      let explorerVisible = !("IntersectionObserver" in window);
-      const totalSlides = slides.length;
 
       function syncSlideVideos() {
         const allowPlay =
-          explorerVisible &&
+          showcaseVisible &&
           !document.hidden &&
+          !userPaused &&
           !motionPreference.matches &&
           !navigator.connection?.saveData;
 
         slides.forEach((slide, idx) => {
           const vid = slide.querySelector("[data-slide-video]");
           if (!vid) return;
-          vid.muted = true;
+          if (idx !== 0) vid.muted = true;
           if (idx === activeSlide && allowPlay) {
-            vid.play().catch(() => {});
+            vid
+              .play()
+              .then(() => {
+                updateDockUI();
+                if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
+              })
+              .catch(() => updateDockUI());
           } else {
+            if (idx === 0 && activeSlide !== 0) vid.muted = true;
             vid.pause();
           }
         });
+        updateDockUI();
       }
 
       function goToSlide(index) {
         activeSlide = ((index % totalSlides) + totalSlides) % totalSlides;
         track.style.transform = `translate3d(0, ${-activeSlide * 100}%, 0)`;
 
-        chapters.forEach((btn) => {
+        pills.forEach((btn) => {
           const idx = Number(btn.dataset.chapter);
           btn.setAttribute("aria-selected", String(idx === activeSlide));
         });
 
-        if (counter) {
-          counter.textContent = `${String(activeSlide + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
-        }
-
         if (phoneStage) {
-          phoneStage.style.setProperty("--shift", String(activeSlide - 2));
+          phoneStage.dataset.activeSlide = String(activeSlide);
+          phoneStage.style.setProperty("--shift", String(activeSlide - 2.5));
         }
 
+        showcase.style.setProperty("--glow-rgb", glowPalette[activeSlide] || glowPalette[0]);
+        if (activeSlide !== 0 && filmVideo) {
+          filmVideo.muted = true;
+        }
+        userPaused = false;
         syncSlideVideos();
       }
 
-      chapters.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          goToSlide(Number(btn.dataset.chapter));
+      playBtn?.addEventListener("click", () => {
+        const curVid = activeVideo();
+        if (!curVid) {
+          goToSlide(0);
+          return;
+        }
+        if (curVid.paused) {
+          userPaused = false;
+          curVid
+            .play()
+            .then(() => {
+              updateDockUI();
+              if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
+            })
+            .catch(() => updateDockUI());
+        } else {
+          userPaused = true;
+          curVid.pause();
+          updateDockUI();
+        }
+      });
+
+      soundBtn?.addEventListener("click", () => {
+        if (!filmVideo) return;
+        if (activeSlide !== 0) {
+          goToSlide(0);
+          filmVideo.muted = false;
+        } else {
+          filmVideo.muted = !filmVideo.muted;
+        }
+        if (!filmVideo.muted && filmVideo.paused) {
+          userPaused = false;
+          filmVideo.play().catch(() => {});
+        }
+        updateDockUI();
+        if (!filmVideo.paused && !progressRaf) {
+          progressRaf = window.requestAnimationFrame(tickProgress);
+        }
+      });
+
+      scrubBtn?.addEventListener("click", (event) => {
+        if (!filmVideo) return;
+        if (activeSlide !== 0) {
+          goToSlide(0);
+        }
+        const rect = scrubBtn.getBoundingClientRect();
+        if (!rect.width || !filmVideo.duration) return;
+        const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+        filmVideo.currentTime = ratio * filmVideo.duration;
+        if (progressFill) {
+          progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      });
+
+      slides.forEach((slide) => {
+        const vid = slide.querySelector("[data-slide-video]");
+        if (!vid) return;
+        vid.addEventListener("play", () => {
+          updateDockUI();
+          if (!progressRaf) progressRaf = window.requestAnimationFrame(tickProgress);
         });
-        btn.addEventListener("keydown", (event) => {
-          if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-            event.preventDefault();
-            const next = (activeSlide + 1) % totalSlides;
-            goToSlide(next);
-            chapters[next]?.focus();
-          } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
-            event.preventDefault();
-            const prev = (activeSlide - 1 + totalSlides) % totalSlides;
-            goToSlide(prev);
-            chapters[prev]?.focus();
+        vid.addEventListener("pause", updateDockUI);
+        vid.addEventListener("timeupdate", () => {
+          if (vid === activeVideo() && progressFill && vid.duration > 0) {
+            const ratio = Math.min(1, Math.max(0, vid.currentTime / vid.duration));
+            progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
           }
         });
       });
 
-      prevBtn?.addEventListener("click", () => goToSlide(activeSlide - 1));
-      nextBtn?.addEventListener("click", () => goToSlide(activeSlide + 1));
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goToSlide(Number(btn.dataset.chapter));
+        });
+        btn.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+            event.preventDefault();
+            const next = (activeSlide + 1) % totalSlides;
+            goToSlide(next);
+            pills[next]?.focus();
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+            event.preventDefault();
+            const prev = (activeSlide - 1 + totalSlides) % totalSlides;
+            goToSlide(prev);
+            pills[prev]?.focus();
+          }
+        });
+      });
 
       if (viewport) {
         viewport.addEventListener("keydown", (event) => {
@@ -457,7 +452,6 @@
           }
         });
 
-        // Native-feeling vertical drag & swipe directly on the iPhone OLED viewport
         let pointerActive = false;
         let dragStartY = 0;
         let dragDeltaY = 0;
@@ -504,7 +498,6 @@
         viewport.addEventListener("pointercancel", finishDrag);
       }
 
-      // Subtle 3D specular tilt & flanking phone depth parallax on desktop pointer hover
       if (
         phoneStage &&
         window.matchMedia("(pointer: fine)").matches &&
@@ -517,10 +510,10 @@
             if (!rect.width || !rect.height) return;
             const nx = (event.clientX - rect.left) / rect.width - 0.5;
             const ny = (event.clientY - rect.top) / rect.height - 0.5;
-            phoneStage.style.setProperty("--tx", `${(nx * 9).toFixed(2)}deg`);
-            phoneStage.style.setProperty("--ty", `${(-ny * 7).toFixed(2)}deg`);
-            phoneStage.style.setProperty("--px", `${(nx * -18).toFixed(2)}px`);
-            phoneStage.style.setProperty("--py", `${(ny * -14).toFixed(2)}px`);
+            phoneStage.style.setProperty("--tx", `${(nx * 8.5).toFixed(2)}deg`);
+            phoneStage.style.setProperty("--ty", `${(-ny * 6.5).toFixed(2)}deg`);
+            phoneStage.style.setProperty("--px", `${(nx * -16).toFixed(2)}px`);
+            phoneStage.style.setProperty("--py", `${(ny * -12).toFixed(2)}px`);
           },
           { passive: true },
         );
@@ -535,11 +528,11 @@
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(
           ([entry]) => {
-            explorerVisible = entry.isIntersecting;
+            showcaseVisible = entry.isIntersecting;
             syncSlideVideos();
           },
-          { threshold: 0.15 },
-        ).observe(explorer);
+          { threshold: 0.18 },
+        ).observe(showcase);
       }
 
       document.addEventListener("visibilitychange", syncSlideVideos);
