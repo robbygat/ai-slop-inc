@@ -54,9 +54,9 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=20261206-2" />
-    <script src="./shader.js?v=20261206-2" defer></script>
-    <script src="./script.js?v=20261206-2" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=20261206-3" />
+    <script src="./shader.js?v=20261206-3" defer></script>
+    <script src="./script.js?v=20261206-3" defer></script>
     <title>AI Slop Inc.</title>
   </head>
   <body>
@@ -242,10 +242,10 @@
                 disablepictureinpicture
                 controlslist="nodownload nofullscreen noremoteplayback"
                 preload="metadata"
-                poster="./assets/slop-current/slop-film-poster.webp?v=20261024-15"
+                poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-3"
               >
                 <source
-                  src="./assets/slop-current/slop-hero-loop.mp4?v=20261126-5"
+                  src="./assets/slop-app/screen-gameplay.mp4?v=20261206-3"
                   type="video/mp4"
                 />
               </video>
@@ -359,11 +359,10 @@
               <div class="phone-peek phone-peek--left" aria-hidden="true">
                 <div class="iphone-shell iphone-shell--peek">
                   <div class="iphone-screen">
-                    <span class="iphone-island iphone-island--peek"></span>
                     <img
-                      src="./assets/slop-app/peek-duneglide.jpg?v=20261206-2"
-                      width="540"
-                      height="960"
+                      src="./assets/slop-app/peek-duneglide.jpg?v=20261206-3"
+                      width="600"
+                      height="1304"
                       alt=""
                       loading="lazy"
                     />
@@ -374,11 +373,10 @@
               <div class="phone-peek phone-peek--right" aria-hidden="true">
                 <div class="iphone-shell iphone-shell--peek">
                   <div class="iphone-screen">
-                    <span class="iphone-island iphone-island--peek"></span>
                     <img
-                      src="./assets/slop-app/screen-social.jpg?v=20261206-2"
-                      width="540"
-                      height="960"
+                      src="./assets/slop-app/screen-social.jpg?v=20261206-3"
+                      width="600"
+                      height="1304"
                       alt=""
                       loading="lazy"
                     />
@@ -401,8 +399,6 @@
                     role="region"
                     aria-label="Slop.game inside iPhone. Swipe vertically or pick a screen."
                   >
-                    <span class="iphone-island" aria-hidden="true"></span>
-
                     <div class="iphone-track" data-phone-track>
                       <div class="iphone-slide" data-slide="0">
                         <video
@@ -411,13 +407,15 @@
                           loop
                           playsinline
                           autoplay
+                          disablepictureinpicture
+                          controlslist="nodownload nofullscreen noremoteplayback"
                           preload="metadata"
-                          poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-2"
+                          poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-3"
                           data-film-video
                           data-slide-video
                         >
                           <source
-                            src="./assets/slop-app/slop-launch-reel.mp4?v=20261206-2"
+                            src="./assets/slop-app/slop-launch-reel.mp4?v=20261206-3"
                             type="video/mp4"
                           />
                         </video>
@@ -428,12 +426,15 @@
                           muted
                           loop
                           playsinline
+                          autoplay
+                          disablepictureinpicture
+                          controlslist="nodownload nofullscreen noremoteplayback"
                           preload="metadata"
-                          poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-2"
+                          poster="./assets/slop-app/slop-launch-poster.jpg?v=20261206-3"
                           data-slide-video
                         >
                           <source
-                            src="./assets/slop-app/screen-gameplay.mp4?v=20261206-2"
+                            src="./assets/slop-app/screen-gameplay.mp4?v=20261206-3"
                             type="video/mp4"
                           />
                         </video>
@@ -441,9 +442,9 @@
 
                       <div class="iphone-slide" data-slide="2">
                         <img
-                          src="./assets/slop-app/screen-challenges.jpg?v=20261206-2"
-                          width="540"
-                          height="960"
+                          src="./assets/slop-app/screen-challenges.jpg?v=20261206-3"
+                          width="600"
+                          height="1304"
                           alt="Slop.game Challenges screen"
                           loading="lazy"
                         />
@@ -454,12 +455,15 @@
                           muted
                           loop
                           playsinline
+                          autoplay
+                          disablepictureinpicture
+                          controlslist="nodownload nofullscreen noremoteplayback"
                           preload="metadata"
-                          poster="./assets/slop-app/screen-crowns.jpg?v=20261206-2"
+                          poster="./assets/slop-app/screen-crowns.jpg?v=20261206-3"
                           data-slide-video
                         >
                           <source
-                            src="./assets/slop-app/screen-crowns.mp4?v=20261206-2"
+                            src="./assets/slop-app/screen-crowns.mp4?v=20261206-3"
                             type="video/mp4"
                           />
                         </video>
@@ -470,12 +474,15 @@
                           muted
                           loop
                           playsinline
+                          autoplay
+                          disablepictureinpicture
+                          controlslist="nodownload nofullscreen noremoteplayback"
                           preload="metadata"
-                          poster="./assets/slop-app/screen-shop.jpg?v=20261206-2"
+                          poster="./assets/slop-app/screen-shop.jpg?v=20261206-3"
                           data-slide-video
                         >
                           <source
-                            src="./assets/slop-app/screen-shop.mp4?v=20261206-2"
+                            src="./assets/slop-app/screen-shop.mp4?v=20261206-3"
                             type="video/mp4"
                           />
                         </video>
@@ -486,68 +493,21 @@
                           muted
                           loop
                           playsinline
+                          autoplay
+                          disablepictureinpicture
+                          controlslist="nodownload nofullscreen noremoteplayback"
                           preload="metadata"
-                          poster="./assets/slop-app/screen-profile.jpg?v=20261206-2"
+                          poster="./assets/slop-app/screen-profile.jpg?v=20261206-3"
                           data-slide-video
                         >
                           <source
-                            src="./assets/slop-app/screen-profile.mp4?v=20261206-2"
+                            src="./assets/slop-app/screen-profile.mp4?v=20261206-3"
                             type="video/mp4"
                           />
                         </video>
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <!-- Minimal Frosted-Obsidian Playback Dock directly beneath the iPhone -->
-                <div class="phone-dock" data-phone-dock>
-                  <button
-                    type="button"
-                    class="dock-btn dock-btn--icon"
-                    data-film-play
-                    aria-label="Pause video"
-                    aria-pressed="true"
-                  >
-                    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <rect x="6" y="5" width="4" height="14" rx="1.2" />
-                      <rect x="14" y="5" width="4" height="14" rx="1.2" />
-                    </svg>
-                    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M8 5.2v13.6L19 12 8 5.2z" />
-                    </svg>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="dock-scrub"
-                    data-film-scrub
-                    aria-label="Seek video"
-                  >
-                    <span class="dock-scrub__track">
-                      <span class="dock-scrub__fill" data-film-progress></span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="dock-btn dock-btn--sound"
-                    data-film-sound
-                    aria-label="Unmute video"
-                    aria-pressed="false"
-                  >
-                    <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                      <line x1="22" y1="9" x2="16" y2="15" />
-                      <line x1="16" y1="9" x2="22" y2="15" />
-                    </svg>
-                    <svg class="icon-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-                      <path d="M19 5a10 10 0 0 1 0 14" />
-                    </svg>
-                    <span data-film-sound-label>Sound</span>
-                  </button>
                 </div>
               </div>
             </div>
@@ -557,7 +517,7 @@
               <div class="slop-badge-row">
                 <img
                   class="slop-app-icon"
-                  src="./assets/slop-app/slop-icon-cobalt.png?v=20261206-2"
+                  src="./assets/slop-app/slop-icon-cobalt.png?v=20261206-3"
                   width="60"
                   height="60"
                   alt="Slop.game app icon"
