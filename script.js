@@ -242,12 +242,11 @@
     const pills = [...showcase.querySelectorAll("[data-chapter]")];
 
     const glowPalette = [
-      "44, 128, 255",  // 0: Reel (cobalt oceanic)
-      "34, 184, 232",  // 1: Games (lagoon turquoise)
-      "238, 174, 52",  // 2: Challenges (crown gold)
-      "244, 188, 56",  // 3: Crowns (3D gold)
-      "138, 96, 255",  // 4: Shop (luminous 3D neon)
-      "66, 134, 245",  // 5: Profile (Slop cobalt)
+      "44, 128, 255",  // 0: Feed (cobalt oceanic)
+      "238, 174, 52",  // 1: Challenges (crown gold)
+      "244, 188, 56",  // 2: Crowns (3D gold)
+      "138, 96, 255",  // 3: Shop (luminous 3D neon)
+      "66, 134, 245",  // 4: Profile (Slop cobalt)
     ];
 
     if (track && slides.length) {
@@ -285,7 +284,7 @@
 
         if (phoneStage) {
           phoneStage.dataset.activeSlide = String(activeSlide);
-          phoneStage.style.setProperty("--shift", String(activeSlide - 2.5));
+          phoneStage.style.setProperty("--shift", String(activeSlide - 2));
         }
 
         showcase.style.setProperty("--glow-rgb", glowPalette[activeSlide] || glowPalette[0]);
