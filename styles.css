@@ -185,7 +185,7 @@ button {
 
 .site-header {
   position: relative;
-  z-index: 10;
+  z-index: 40;
   padding-block: clamp(1rem, 2.2vh, 1.45rem) 0.5rem;
 }
 
@@ -272,6 +272,9 @@ button {
 }
 
 .hero__head {
+  position: relative;
+  z-index: 30;
+  transform: translateZ(0);
   text-align: center;
 }
 
@@ -287,6 +290,7 @@ button {
 /* 6-Card 3D Orbital Carousel Stage + Floating Glass Platform Orbs */
 .hero-stage {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   width: 100%;
   --px: 0px;
@@ -336,8 +340,10 @@ button {
 }
 
 .deck-card--tall {
-  width: min(24%, 17.5rem);
-  aspect-ratio: 9 / 15.5;
+  height: min(94%, 31rem);
+  width: auto;
+  aspect-ratio: 1206 / 2622;
+  border-radius: 30px;
 }
 
 .deck-card video {
@@ -386,7 +392,7 @@ button {
     translate3d(calc(-50% + var(--px) * 1), calc(-50% + var(--py) * 1), 105px)
     rotateY(0deg)
     rotateZ(0deg)
-    scale(1.06);
+    scale(1.04);
 }
 
 /* Slot 1: Near Right Wing */
@@ -404,7 +410,7 @@ button {
 
 .deck-card--tall[data-slot="1"] {
   transform:
-    translate3d(calc(112% + var(--px) * 0.8), calc(-49% + var(--py) * 0.55), 25px)
+    translate3d(calc(138% + var(--px) * 0.8), calc(-49% + var(--py) * 0.55), 25px)
     rotateY(-14deg)
     rotateZ(4.8deg)
     scale(0.88);
@@ -494,7 +500,7 @@ button {
 
 .deck-card--tall[data-slot="5"] {
   transform:
-    translate3d(calc(-212% + var(--px) * -0.8), calc(-50% + var(--py) * -0.5), 25px)
+    translate3d(calc(-238% + var(--px) * -0.8), calc(-50% + var(--py) * -0.5), 25px)
     rotateY(14deg)
     rotateZ(-4.8deg)
     scale(0.88);
@@ -1253,10 +1259,10 @@ button {
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem 2.25rem;
+  gap: clamp(0.75rem, 2.2vw, 2.25rem);
 }
 
 .store-item {
@@ -1636,8 +1642,9 @@ button {
   }
 
   .store-strip {
-    justify-content: flex-start;
-    gap: 1.25rem 2rem;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: clamp(0.65rem, 1.8vw, 1.5rem);
   }
 
   .deck-card--wide {
@@ -1645,7 +1652,8 @@ button {
   }
 
   .deck-card--tall {
-    width: min(31%, 14.5rem);
+    height: min(90%, 28rem);
+    width: auto;
   }
 
   .hero-orb {
@@ -1719,8 +1727,10 @@ button {
   }
 
   .deck-card--tall {
-    width: 46%;
-    aspect-ratio: 9 / 15.2;
+    height: 82%;
+    width: auto;
+    aspect-ratio: 1206 / 2622;
+    border-radius: 26px;
   }
 
   .deck-card[data-slot="0"] {
@@ -1914,18 +1924,27 @@ button {
   }
 
   .store-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(0.28rem, 1.2vw, 0.75rem);
+    padding-block: 1.35rem;
+  }
+
+  .store-item {
+    gap: clamp(0.22rem, 0.8vw, 0.42rem);
+    flex: 0 0 auto;
   }
 
   .store-item svg {
-    width: 1.65rem;
-    height: 1.65rem;
+    width: clamp(0.82rem, 3.3vw, 1.15rem);
+    height: clamp(0.82rem, 3.3vw, 1.15rem);
   }
 
   .store-item span {
-    font-size: 1rem;
+    font-size: clamp(0.62rem, 2.6vw, 0.86rem);
+    letter-spacing: -0.028em;
   }
 
   .cta-plate__grid {
